@@ -19,7 +19,8 @@
   :root { --bg: #0d1016; --panel: #141922; --text: #edf0f5; --muted: #a5adbc; --line: #272e3b; --accent: #7ba4ff; }
   * { box-sizing: border-box; margin: 0; }
   html { scroll-behavior: smooth; scroll-padding-top: 76px; }
-  body { background: var(--bg); color: var(--text); font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  html { background: var(--bg); }
+  body { color: var(--text); font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; }
   a { color: var(--accent); }
   button { font: inherit; color: inherit; cursor: pointer; }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
@@ -30,18 +31,21 @@
   nav a:hover, nav .brand { color: var(--text); }
   nav .brand { font-weight: 650; }
   .navlinks { display: flex; flex-wrap: wrap; gap: 4px 24px; }
-  .hero { position: relative; overflow: hidden; padding: 76px 0 230px; }
+  .hero { position: relative; padding: 44px 0 52px; }
   .hero .wrap { position: relative; }
-  #scan { position: absolute; left: 0; bottom: 0; width: 100%; height: 250px; pointer-events: none; }
-  .hero .wrap { display: grid; grid-template-columns: 1fr 230px; gap: 64px; align-items: center; }
-  .role { color: var(--accent); font-weight: 600; font-size: 18px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; }
+  .stage { position: relative; height: min(520px, 68vh); cursor: pointer; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
+  .stage span { position: absolute; bottom: 0; left: 0; right: 0; text-align: center; color: var(--muted); font-size: 14px; }
+  .me { display: flex; align-items: center; gap: 18px; margin-bottom: 22px; }
+  .name { font-weight: 650; font-size: 18px; }
+  .role { color: var(--accent); font-weight: 600; }
   h1 { font-size: clamp(34px, 5vw, 52px); line-height: 1.12; letter-spacing: -.02em; margin: 10px 0 20px; text-wrap: balance; }
   .lead { color: var(--muted); font-size: 19px; max-width: 640px; }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
   .btn { border: 1px solid var(--line); border-radius: 8px; padding: 10px 18px; color: var(--text); text-decoration: none; font-weight: 550; font-size: 15px; }
   .btn:hover { border-color: var(--accent); }
   .btn.main { background: var(--accent); border-color: var(--accent); color: #0d1016; }
-  .portrait { width: 230px; height: 286px; object-fit: cover; border-radius: 12px; display: block; }
+  .portrait { width: 92px; height: 92px; object-fit: cover; object-position: 50% 12%; border-radius: 50%; border: 2px solid var(--accent); display: block; }
   .facts { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .facts dl { display: grid; grid-template-columns: repeat(5, auto); justify-content: space-between; gap: 24px; padding-top: 24px; padding-bottom: 24px; }
   .facts dt { color: var(--muted); font-size: 14px; }
@@ -94,10 +98,10 @@
     html { scroll-padding-top: 104px; }
     nav .wrap { flex-direction: column; padding-top: 10px; padding-bottom: 10px; }
     .navlinks { justify-content: center; gap: 2px 18px; }
-    .hero { padding: 36px 0 190px; }
-    #scan { height: 190px; }
-    .hero .wrap { grid-template-columns: 1fr; gap: 28px; }
-    .portrait { order: -1; width: 132px; height: 164px; }
+    .hero { padding: 14px 0 36px; }
+    .hero .wrap { grid-template-columns: 1fr; gap: 18px; }
+    .stage { order: -1; height: min(300px, 40vh); }
+    .portrait { width: 76px; height: 76px; }
     .lead { font-size: 17px; }
     .facts dl { grid-template-columns: 1fr 1fr; }
     .scope, .case, .job { grid-template-columns: 1fr; }
@@ -105,19 +109,56 @@
     .job { gap: 4px; }
     section.block { padding-top: 60px; }
   }
+  /* page background: two soft lights and the 3D point cloud, behind the text */
+  .backdrop { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+  .backdrop i { position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; background: radial-gradient(closest-side, rgba(64,110,230,.22), transparent); }
+  .backdrop i:nth-child(1) { left: -25vmax; top: -20vmax; }
+  .backdrop i:nth-child(2) { right: -28vmax; bottom: -25vmax; background: radial-gradient(closest-side, rgba(40,170,170,.16), transparent); }
+  #scan { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .navlinks a { background: linear-gradient(var(--accent), var(--accent)) 0 100% / 0 2px no-repeat; padding-bottom: 3px; }
+  .navlinks a:hover, .navlinks a.here { background-size: 100% 2px; color: var(--text); }
+  .case .media { position: relative; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .navlinks a { transition: background-size .25s ease-out, color .25s; }
+    .btn { transition: transform .2s ease-out, border-color .2s, box-shadow .2s; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,.35); }
+    .btn:active { transform: none; }
+    .media { transition: border-color .25s, box-shadow .25s, transform .2s ease-out; }
+    .media:hover { box-shadow: 0 14px 36px rgba(0,0,0,.45); }
+    .media img, .media video { transition: transform .5s ease-out; }
+    .media:hover img, .media:hover video { transform: scale(1.035); }
+    .hero .me, .hero h1, .hero .lead, .hero .actions { animation: rise .7s ease-out backwards; }
+    .hero h1 { animation-delay: .08s; }
+    .hero .lead { animation-delay: .16s; }
+    .hero .actions { animation-delay: .24s; }
+    dialog[open] { animation: rise .28s ease-out; }
+    .wait { opacity: 0; }
+    .arrive { animation: rise .65s ease-out backwards; }
+    /* a laser line crosses each case study image once, like the scan in the hero */
+    .case.arrive .media::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 90px; border-right: 2px solid #ff786e; background: linear-gradient(to right, transparent, rgba(255,120,110,.28)); animation: sweep 1.3s .3s ease-in-out both; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .backdrop i { animation: drift 26s ease-in-out infinite alternate; }
+    .backdrop i:nth-child(2) { animation-duration: 34s; animation-direction: alternate-reverse; }
+  }
+  @keyframes drift { to { transform: translate(24vmax, 18vmax); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(22px); } }
+  @keyframes sweep { from { left: -92px; } to { left: 100%; } }
+  @media print { .wait { opacity: 1; } .backdrop { display: none; } }
 </style>
 </head>
 <body>
+<div class="backdrop" aria-hidden="true"><i></i><i></i><canvas id="scan"></canvas></div>
 <nav><div class="wrap"><a class="brand" href="#top">Syed Ahmad Ibtehaj Ali</a>
   <div class="navlinks"><a href="#featured">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></div></nav>
 <main id="top">
-  <header class="hero"><canvas id="scan" aria-hidden="true"></canvas><div class="wrap">
-    <div><p class="role">Senior Computer Vision Engineer</p>
+  <header class="hero"><div class="wrap">
+    <div><div class="me"><img class="portrait" src="assets/profile.jpg" width="447" height="556" alt="Portrait of Syed Ahmad Ibtehaj Ali"><div><p class="name">Syed Ahmad Ibtehaj Ali</p><p class="role">Senior Computer Vision Engineer</p></div></div>
       <h1>Vision systems for industry, from camera to production</h1>
-      <p class="lead">I'm Syed Ahmad Ibtehaj Ali. I design and deliver inspection, 3D vision and robot guidance systems. I currently work at Tesmec Rail, and previously built machine vision for industrial robots at Alascom in Milan.</p>
+      <p class="lead">I design and deliver inspection, 3D vision and robot guidance systems. I currently work at Tesmec Rail, and previously built machine vision for industrial robots at Alascom in Milan.</p>
       <div class="actions"><a class="btn main" href="#featured">See my work</a><a class="btn" href="assets/Syed-Ahmad-Ibtehaj-Ali-CV.pdf" download>Download CV</a><a class="btn" href="mailto:ibtihajali67@gmail.com">Email me</a><a class="btn" href="https://www.linkedin.com/in/syed-ahmad-ibtehaj-ali/" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/ibtehajali67" target="_blank" rel="noopener">GitHub</a></div></div>
-    <img class="portrait" src="assets/profile.jpg" width="447" height="556" alt="Portrait of Syed Ahmad Ibtehaj Ali">
+    <div class="stage" aria-hidden="true"><span>Move or tap</span></div>
   </div></header>
   <div class="facts"><dl class="wrap"><div><dt>Experience</dt><dd>6+ years</dd></div><div><dt>Current role</dt><dd>Tesmec Rail</dd></div><div><dt>Focus</dt><dd>Inspection and robotics</dd></div><div><dt>Based in</dt><dd>Bari, Italy</dd></div><div><dt>Phone</dt><dd><a href="tel:+393517013144">+39 351 701 3144</a></dd></div></dl></div>
 
@@ -394,45 +435,197 @@
     }, { rootMargin: '100px' });
     videos.forEach(function (v) { seen.observe(v); });
   }
-  // hero background: a point cloud of boxes on a surface, measured by a moving laser line
-  var canvas = document.getElementById('scan'), ctx = canvas.getContext('2d'), hero = canvas.parentElement;
-  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var points = [], width = 0, height = 0, frame = 0, visible = true;
-  var boxes = [[-1.15, .50, .42, .34, .42], [-.42, .70, .34, .30, .62], [.36, .46, .44, .32, .34], [1.12, .62, .40, .34, .55]];
-  for (var z = 0; z <= 1; z += 1 / 44) for (var x = -1.9; x <= 1.9; x += .028) {
-    var y = .02 * Math.sin(x * 5) * Math.cos(z * 7);
-    boxes.forEach(function (b) { if (Math.abs(x - b[0]) < b[2] / 2 && Math.abs(z - b[1]) < b[3] / 2) y = b[4]; });
-    points.push([x, y, z]);
+  // underline the menu link of the section being read
+  var links = document.querySelectorAll('.navlinks a');
+  function mark() {
+    var current = null;
+    links.forEach(function (a) { if (document.querySelector(a.hash).getBoundingClientRect().top < innerHeight * .4) current = a; });
+    if (scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 4) current = links[links.length - 1];
+    links.forEach(function (a) { a.classList.toggle('here', a === current); });
   }
-  boxes.forEach(function (b) {
-    for (var y = .12; y < b[4]; y += .05) for (var x = b[0] - b[2] / 2; x <= b[0] + b[2] / 2; x += .028) points.push([x, y, b[1] - b[3] / 2]);
-  });
-  function resize() {
-    var ratio = Math.min(devicePixelRatio || 1, 2);
-    width = hero.clientWidth; height = canvas.clientHeight;
-    canvas.width = width * ratio; canvas.height = height * ratio;
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    draw(0);
-  }
-  function draw(time) {
-    var line = still ? .5 : .5 - .5 * Math.cos(time / 5200 * Math.PI);
-    ctx.clearRect(0, 0, width, height);
-    points.forEach(function (p) {
-      var depth = 1 / (.75 + p[2] * 1.1), near = Math.max(0, 1 - Math.abs(p[2] - line) / .05);
-      var px = width / 2 + p[0] * depth * Math.max(width, 700) * .36;
-      var py = height * (.08 + .68 * depth) - p[1] * depth * height * .72;
-      if (px < 0 || px > width) return;
-      ctx.fillStyle = near ? 'rgba(255,120,110,' + (.4 + .6 * near) + ')' : (p[1] > .1 ? 'rgba(176,202,255,' + (.42 + .22 * depth) + ')' : 'rgba(123,164,255,' + (.16 + .20 * depth) + ')');
-      var size = near ? 2.2 : 1.5;
-      ctx.fillRect(px, py, size, size);
+  addEventListener('scroll', mark, { passive: true });
+  mark();
+
+  // bring content in as it is scrolled to
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var arrive = new IntersectionObserver(function (entries) {
+      var shown = 0;
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        arrive.unobserve(e.target);
+        e.target.style.animationDelay = Math.min(shown++, 5) * 70 + 'ms';
+        e.target.classList.replace('wait', 'arrive');
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.block h2, .block .sub, .scope > div, .case, .card, .job, footer .wrap').forEach(function (el) {
+      if (el.getBoundingClientRect().top < innerHeight && el.getClientRects().length) return;
+      el.classList.add('wait'); arrive.observe(el);
     });
   }
-  function loop(time) { frame = 0; draw(time); start(); }
-  function start() { if (!still && visible && !document.hidden && !frame) frame = requestAnimationFrame(loop); }
-  addEventListener('resize', resize);
-  document.addEventListener('visibilitychange', start);
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; if (visible) start(); else { cancelAnimationFrame(frame); frame = 0; } }).observe(hero);
-  resize(); start();
+
+  // background: a 3D point cloud that forms a new machine for each section and reacts to mouse, touch and scroll
+  var canvas = document.getElementById('scan'), ctx = canvas.getContext('2d');
+  var stage = document.querySelector('.stage'), hero = document.querySelector('.hero');
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var COUNT = innerWidth < 800 ? 1500 : 2800;
+
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function side(v) { return Math.random() < .5 ? -v / 2 : v / 2; }
+  function box(x, y, z, w, h, d) {
+    return function () {
+      var p = [rnd(-w, w) / 2, rnd(-h, h) / 2, rnd(-d, d) / 2], size = [w, h, d], free = Math.floor(rnd(0, 3));
+      var edge = Math.random() < .7;
+      for (var i = 0; i < 3; i++) if (edge ? i !== free : i === free) p[i] = side(size[i]);
+      return [p[0] + x, p[1] + y, p[2] + z];
+    };
+  }
+  function tube(a, b, r) {
+    var d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], n = Math.hypot(d[0], d[1], d[2]);
+    var k = [d[0] / n, d[1] / n, d[2] / n], q = Math.abs(k[1]) < .9 ? [0, 1, 0] : [1, 0, 0];
+    var u = [k[1] * q[2] - k[2] * q[1], k[2] * q[0] - k[0] * q[2], k[0] * q[1] - k[1] * q[0]], m = Math.hypot(u[0], u[1], u[2]);
+    u = [u[0] / m, u[1] / m, u[2] / m];
+    var v = [k[1] * u[2] - k[2] * u[1], k[2] * u[0] - k[0] * u[2], k[0] * u[1] - k[1] * u[0]];
+    return function () {
+      var t = Math.random() < .35 ? Math.round(Math.random()) : Math.random(), g = rnd(0, 6.283), c = Math.cos(g) * r, s = Math.sin(g) * r;
+      return [0, 1, 2].map(function (i) { return a[i] + d[i] * t + u[i] * c + v[i] * s; });
+    };
+  }
+  function ball(c, r) {
+    return function () {
+      var g = rnd(0, 6.283), h = rnd(-1, 1), w = Math.sqrt(1 - h * h) * r;
+      return [c[0] + Math.cos(g) * w, c[1] + h * r, c[2] + Math.sin(g) * w];
+    };
+  }
+  function build(parts) {
+    var total = parts.reduce(function (s, p) { return s + p[0]; }, 0), out = [];
+    parts.forEach(function (p) { for (var i = Math.ceil(COUNT * p[0] / total); i > 0; i--) out.push(p[1]()); });
+    return out.slice(0, COUNT);
+  }
+  function gear() {
+    var g = rnd(0, 6.283), r = Math.floor(g / 6.283 * 24) % 2 ? .98 : .78, kind = Math.random(), z = side(.36);
+    if (kind > .75) r = .3; else if (kind > .55) r = .6; else if (kind > .4) z = rnd(-.18, .18);
+    return [Math.cos(g) * r, Math.sin(g) * r, z];
+  }
+  function globe() {
+    var g = rnd(0, 6.283), h = rnd(-1.571, 1.571);
+    if (Math.random() < .5) h = (Math.floor(rnd(0, 9)) - 4) * .35; else g = Math.floor(rnd(0, 16)) * .3927;
+    return [Math.cos(h) * Math.cos(g) * .95, Math.sin(h) * .95, Math.cos(h) * Math.sin(g) * .95];
+  }
+  var layers = [4, 6, 6, 3].map(function (n, i) {
+    return Array.from({ length: n }, function (_, j) { return [-.95 + i * .633, (j - (n - 1) / 2) * .34, Math.sin(j * 2 + i) * .3]; });
+  });
+  function pick(list) { return list[Math.floor(rnd(0, list.length))]; }
+  function network() {
+    var i = Math.floor(rnd(0, 4)), a = pick(layers[i]);
+    if (i === 3 || Math.random() < .4) return ball(a, .08)();
+    var b = pick(layers[i + 1]), t = Math.random();
+    return a.map(function (v, k) { return v + (b[k] - v) * t; });
+  }
+  var pallet = [-.6, -.3, 0, .3, .6].map(function (x) { return [3, box(x, -.68, 0, .22, .05, 1.4)]; });
+  [-.6, 0, .6].forEach(function (z) { pallet.push([3, box(0, -.8, z, 1.42, .14, .14)]); });
+  [[-.35, -.38, -.35], [.35, -.38, -.35], [-.35, -.38, .35], [.35, -.38, .35], [-.35, .16, -.35], [.35, .16, -.35], [-.35, .16, .35], [-.35, .7, -.35]]
+    .forEach(function (c) { pallet.push([7, box(c[0], c[1], c[2], .64, .5, .64)]); });
+
+  var shapes = {
+    'robot arm': build([[9, tube([0, -1, 0], [0, -.8, 0], .45)], [6, tube([0, -.8, 0], [0, -.5, 0], .25)], [6, ball([0, -.42, 0], .23)],
+      [12, tube([0, -.42, 0], [-.4, .48, 0], .14)], [6, ball([-.4, .5, 0], .19)], [11, tube([-.4, .5, 0], [.52, .72, 0], .11)], [5, ball([.54, .72, 0], .14)],
+      [4, tube([.54, .7, 0], [.62, .3, 0], .07)], [4, box(.64, .26, 0, .42, .07, .18)], [3, box(.46, .08, 0, .05, .32, .16)], [3, box(.82, .08, 0, .05, .32, .16)], [8, box(.64, -.02, 0, .28, .28, .28)]]),
+    'camera': build([[16, box(0, .05, -.35, 1.15, .85, .8)], [10, tube([0, .05, .05], [0, .05, .7], .33)], [8, tube([0, .05, .66], [0, .05, .84], .41)],
+      [5, tube([0, .05, .8], [0, .05, .82], .2)], [4, box(0, -.45, -.35, .5, .12, .4)], [4, tube([0, -.5, -.35], [0, -.95, -.35], .07)]]),
+    'pallet': build(pallet), 'gear': build([[1, gear]]), 'neural network': build([[1, network]]), 'globe': build([[1, globe]])
+  };
+  var names = Object.keys(shapes), current = names[0], picked = null;
+  var plan = [['about', 'camera'], ['featured', 'pallet'], ['experience', 'gear'], ['skills', 'neural network'], ['education', 'globe'], ['contact', 'robot arm']];
+  var dots = shapes[current].map(function (p) { return { x: still ? p[0] : rnd(-2, 2), y: still ? p[1] : rnd(-2, 2), z: still ? p[2] : rnd(-2, 2), ox: 0, oy: 0, vx: 0, vy: 0, k: rnd(.035, .09) }; });
+  var W = 0, H = 0, home = { x: 0, y: 0, r: 0, end: 1 }, turn = -.5, tilt = 0, spin = 0, last = 0, lastY = scrollY;
+  var mouse = { x: -999, y: -999, nx: 0, ny: 0 };
+
+  function choose() {
+    var name = names[0];
+    plan.forEach(function (s) { if (document.getElementById(s[0]).getBoundingClientRect().top < H * .55) name = s[1]; });
+    if (name !== names[0] || scrollY > home.end * .6) picked = null;
+    current = picked || name;
+  }
+  function measure() {
+    var ratio = Math.min(devicePixelRatio || 1, 2), r = stage.getBoundingClientRect();
+    W = canvas.clientWidth; H = canvas.clientHeight;
+    canvas.width = W * ratio; canvas.height = H * ratio;
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    home = { x: r.left + r.width / 2, y: r.top + scrollY + r.height * .46, r: Math.min(r.width, r.height) * .37, end: hero.offsetHeight };
+    choose();
+    if (still) draw(0, 1);
+  }
+  function draw(time, step) {
+    var away = Math.min(1, Math.max(0, scrollY / (home.end * .75))); away = away * away * (3 - 2 * away);
+    var cx = home.x + (W * (W < 800 ? .5 : .74) - home.x) * away, cy = (home.y - scrollY) * (1 - away) + H * .55 * away;
+    var size = home.r + (Math.min(W, H) * .34 - home.r) * away, light = W < 800 ? 1 - Math.min(1, away * 4) * .65 : 1 - away * .68;
+    var ca = Math.cos(turn), sa = Math.sin(turn), cb = Math.cos(tilt), sb = Math.sin(tilt);
+    var laser = still ? .2 : Math.sin(time / 1300) * 1.15, goal = shapes[current];
+    var x0 = 1e4, y0 = 1e4, x1 = -1e4, y1 = -1e4, big = W < 800 ? 1.5 : 1.8;
+    ctx.clearRect(0, 0, W, H);
+    dots.forEach(function (d, i) {
+      var g = goal[i], ease = still ? 1 : 1 - Math.pow(1 - d.k, step);
+      d.x += (g[0] - d.x) * ease; d.y += (g[1] - d.y) * ease; d.z += (g[2] - d.z) * ease;
+      var x = d.x * ca + d.z * sa, z = d.z * ca - d.x * sa, y = d.y * cb - z * sb; z = z * cb + d.y * sb;
+      var near = 3.2 / (3.2 - z), px = cx + x * size * near, py = cy - y * size * near;
+      if (px < x0) x0 = px; if (px > x1) x1 = px; if (py < y0) y0 = py; if (py > y1) y1 = py;
+      var dx = px + d.ox - mouse.x, dy = py + d.oy - mouse.y, far = Math.hypot(dx, dy);
+      if (far < 95 && far > 0) { var push = (1 - far / 95) * 2.6 * step; d.vx += dx / far * push; d.vy += dy / far * push; }
+      var drag = Math.pow(.86, step);
+      d.vx = (d.vx - d.ox * .035 * step) * drag; d.vy = (d.vy - d.oy * .035 * step) * drag;
+      d.ox += d.vx * step; d.oy += d.vy * step;
+      var hit = Math.abs(d.y - laser) < .045;
+      ctx.globalAlpha = light * (hit ? 1 : Math.min(1, .3 + (z + 1) * .32));
+      ctx.fillStyle = hit ? '#ff786e' : d.y > .25 ? '#8fd3ff' : '#6f9bff';
+      var s = big * near * (hit ? 1.5 : 1);
+      ctx.fillRect(px + d.ox, py + d.oy, s, s);
+    });
+    if (away < 1) {
+      // detection box around the object
+      var a = 14, c = 18, l = x0 - a, t = y0 - a, r = x1 + a, b = y1 + a;
+      l = Math.max(l, 6); r = Math.min(r, W - 6);
+      ctx.globalAlpha = Math.pow(1 - away, 3); ctx.strokeStyle = '#5fe0b0'; ctx.lineWidth = 2; ctx.beginPath();
+      [[l, t, 1, 1], [r, t, -1, 1], [l, b, 1, -1], [r, b, -1, -1]].forEach(function (q) {
+        ctx.moveTo(q[0] + c * q[2], q[1]); ctx.lineTo(q[0], q[1]); ctx.lineTo(q[0], q[1] + c * q[3]);
+      });
+      ctx.stroke(); ctx.font = '600 13px system-ui, sans-serif'; ctx.fillStyle = '#5fe0b0'; ctx.fillText(current, l + 2, t - 8);
+    }
+    ctx.globalAlpha = 1;
+  }
+  function loop(time) {
+    var step = Math.min((time - last) / 16.7, 3); last = time;
+    spin += (scrollY - lastY) * .00035; lastY = scrollY; spin *= Math.pow(.93, step);
+    turn += (.0045 + spin) * step;
+    tilt += (.18 + mouse.ny * .45 - tilt) * .05 * step;
+    draw(time, step);
+    requestAnimationFrame(loop);
+  }
+  function burst() {
+    dots.forEach(function (d) { var g = rnd(0, 6.283), f = rnd(4, 20); d.vx += Math.cos(g) * f; d.vy += Math.sin(g) * f; });
+  }
+  addEventListener('resize', measure);
+  addEventListener('load', measure);
+  addEventListener('scroll', function () { choose(); if (still) draw(0, 1); }, { passive: true });
+  if (!still) {
+    addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'mouse') turn += (e.clientX / W - .5 - mouse.nx) * 1.4;
+      mouse = { x: e.clientX, y: e.clientY, nx: e.clientX / W - .5, ny: e.clientY / H - .5 };
+    }, { passive: true });
+    addEventListener('touchmove', function (e) { mouse.x = e.touches[0].clientX; mouse.y = e.touches[0].clientY; }, { passive: true });
+    ['touchend', 'touchcancel'].forEach(function (n) { addEventListener(n, function () { mouse.x = mouse.y = -999; }); });
+    document.documentElement.addEventListener('mouseleave', function () { mouse.x = mouse.y = -999; });
+    stage.addEventListener('click', function () { picked = names[(names.indexOf(current) + 1) % names.length]; current = picked; burst(); });
+    // project images lean towards the mouse
+    if (matchMedia('(hover: hover)').matches) document.querySelectorAll('.media').forEach(function (m) {
+      m.addEventListener('pointermove', function (e) {
+        var r = m.getBoundingClientRect();
+        m.style.transform = 'perspective(900px) rotateX(' + ((.5 - (e.clientY - r.top) / r.height) * 9).toFixed(1) + 'deg) rotateY(' + (((e.clientX - r.left) / r.width - .5) * 9).toFixed(1) + 'deg)';
+      });
+      m.addEventListener('pointerleave', function () { m.style.transform = ''; });
+    });
+  }
+  measure();
+  if (!still) requestAnimationFrame(loop);
 })();
 </script>
 </body>

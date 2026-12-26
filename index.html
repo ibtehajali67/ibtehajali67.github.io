@@ -16,257 +16,181 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='3' width='18' height='18' rx='4' fill='none' stroke='%235b8cff' stroke-width='2'/%3E%3C/svg%3E">
 <script data-goatcounter="https://ibtehajali67.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <style>
-  :root {
-    --bg: #0c0e14; --panel: #151824; --text: #eef0f6; --muted: #98a0b3;
-    --border: #262b3a; --accent: #5b8cff; --accent2: #8f6bff;
-    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-  }
+  :root { --bg: #0d1016; --panel: #141922; --text: #edf0f5; --muted: #a5adbc; --line: #272e3b; --accent: #7ba4ff; }
   * { box-sizing: border-box; margin: 0; }
-  body { background-color: var(--bg); color: var(--text);
-         font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
-         background-image:
-           linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
-           linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
-         background-size: 42px 42px; }
-  a { color: var(--accent); text-decoration: none; }
-  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
-  /* nav */
-  nav.topnav { position: sticky; top: 0; z-index: 20;
-                backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-                background: rgba(12,14,20,.72); border-bottom: 1px solid var(--border); }
-  .navrow { display: flex; align-items: center; justify-content: space-between;
-             padding: 14px 24px; }
-  .brand { font-weight: 700; letter-spacing: -.01em; color: var(--text); font-size: 15px; }
-  .navlinks { display: flex; gap: 22px; }
-  .navlinks a { color: var(--muted); font-size: 14px; }
-  .navlinks a:hover { color: var(--text); }
-  /* hero */
-  .hero { padding: 70px 0 60px;
-           background: radial-gradient(900px 420px at 20% -10%,
-                        rgba(91,140,255,.18), transparent 60%),
-                       radial-gradient(700px 380px at 85% 0%,
-                        rgba(143,107,255,.14), transparent 60%); }
-  .hero-grid { display: grid; grid-template-columns: 1.3fr auto; gap: 54px;
-                align-items: center; }
-  .hero h1 { font-size: clamp(34px, 6vw, 54px); letter-spacing: -.02em; }
-  .hero .headline { font-size: clamp(18px, 3vw, 22px); margin-top: 8px;
-    background: linear-gradient(90deg, var(--accent), var(--accent2));
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    font-weight: 600; display: inline-block; }
-  .hero .bio { color: var(--muted); max-width: 640px; margin-top: 16px; }
-  .hero .loc { color: var(--muted); font-size: 14px; margin-top: 10px; }
-  .plinks { margin-top: 26px; display: flex; gap: 10px; flex-wrap: wrap; }
-  .plink { border: 1px solid var(--border); background: var(--panel);
-            padding: 8px 18px; border-radius: 999px; color: var(--text);
-            font-size: 14px; transition: .15s; }
-  .plink:hover { border-color: var(--accent); color: var(--accent); }
-  /* hero visual: bounding-box framed photo */
-  .hero-visual { display: flex; justify-content: center; }
-  .frame { position: relative; width: 240px; height: 298px; border-radius: 20px;
-            overflow: hidden; background: var(--panel); border: 1px solid var(--border); }
-  .frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .frame .ph { width: 100%; height: 100%; display: flex; align-items: center;
-                justify-content: center; font-size: 64px; font-weight: 700;
-                color: var(--accent);
-                background: linear-gradient(160deg, rgba(91,140,255,.16), rgba(143,107,255,.10)); }
-  .corner { position: absolute; width: 22px; height: 22px; border-color: var(--accent); }
-  .corner.tl { top: -2px; left: -2px; border-top: 3px solid; border-left: 3px solid;
-                border-top-left-radius: 8px; }
-  .corner.tr { top: -2px; right: -2px; border-top: 3px solid; border-right: 3px solid;
-                border-top-right-radius: 8px; }
-  .corner.bl { bottom: -2px; left: -2px; border-bottom: 3px solid; border-left: 3px solid;
-                border-bottom-left-radius: 8px; }
-  .corner.br { bottom: -2px; right: -2px; border-bottom: 3px solid; border-right: 3px solid;
-                border-bottom-right-radius: 8px; }
-  .det-label { position: absolute; left: 8px; bottom: 8px;
-                background: rgba(12,14,20,.85); border: 1px solid var(--accent);
-                color: #dbe6ff; font: 600 12px/1 var(--mono); padding: 4px 9px;
-                border-radius: 6px; letter-spacing: .02em; }
-  /* sections */
-  .section { padding: 10px 0 30px; scroll-margin-top: 70px; }
-  footer { scroll-margin-top: 70px; }
-  .eyebrow { font: 600 12px/1 var(--mono); color: var(--accent);
-              letter-spacing: .08em; text-transform: uppercase; margin-bottom: 8px; }
-  h2 { font-size: 22px; margin: 4px 0 22px; }
-  /* category filters */
-  .catfilters { display: flex; flex-wrap: wrap; gap: 8px; margin: -6px 0 22px; }
-  .catfilter { font: 600 12px/1 var(--mono); letter-spacing: .02em; color: var(--muted);
-                background: var(--panel); border: 1px solid var(--border);
-                border-radius: 999px; padding: 7px 14px; cursor: pointer; transition: .15s; }
-  .catfilter:hover { border-color: var(--accent); color: var(--text); }
-  .catfilter.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .catbadge { font: 600 11px/1 var(--mono); letter-spacing: .02em; color: var(--accent2);
-               background: rgba(143,107,255,.14); border-radius: 999px;
-               padding: 4px 10px; display: inline-block; width: fit-content; }
-  .project.hidden { display: none; }
-  /* projects */
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-           gap: 22px; padding-bottom: 20px; }
-  .project { position: relative; background: var(--panel); border: 1px solid var(--border);
-              border-radius: 16px; overflow: hidden; display: flex;
-              flex-direction: column; transition: .18s; }
-  .project:hover { transform: translateY(-4px); border-color: #3a4157; }
-  .project::before, .project::after { content: ""; position: absolute;
-              width: 16px; height: 16px; border-color: var(--accent);
-              opacity: 0; transition: .2s; pointer-events: none; z-index: 2; }
-  .project::before { top: 8px; left: 8px; border-top: 2px solid; border-left: 2px solid; }
-  .project::after { bottom: 8px; right: 8px; border-bottom: 2px solid; border-right: 2px solid; }
-  .project:hover::before, .project:hover::after { opacity: 1; }
-  .thumb { position: relative; aspect-ratio: 16/9; background: #10131c;
-            overflow: hidden; cursor: pointer; }
-  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .thumb video { width: 100%; height: 100%; object-fit: contain; display: block; }
-  .thumb.ph { display: flex; align-items: center; justify-content: center;
-               color: #2e3548; font-size: 42px; cursor: default; }
-  .zoomhint { position: absolute; right: 10px; bottom: 10px; width: 34px; height: 34px;
-               border-radius: 50%; background: rgba(12,14,20,.78); border: 1px solid var(--border);
-               display: flex; align-items: center; justify-content: center;
-               font-size: 15px; opacity: 0; transition: .15s; pointer-events: none; }
-  .thumb:hover .zoomhint { opacity: 1; }
-  /* lightbox */
-  .lightbox { position: fixed; inset: 0; background: rgba(5,6,10,.92);
-               display: none; align-items: center; justify-content: center;
-               z-index: 100; padding: 40px; }
-  .lightbox.open { display: flex; }
-  .lightbox img, .lightbox video { max-width: 90vw; max-height: 85vh;
-               border-radius: 12px; display: block; }
-  .lb-close { position: fixed; top: 20px; right: 24px; background: var(--panel);
-               border: 1px solid var(--border); color: var(--text); width: 42px;
-               height: 42px; border-radius: 50%; font-size: 18px; cursor: pointer; }
-  .lb-close:hover { border-color: var(--accent); color: var(--accent); }
-  .pbody { padding: 18px 20px 20px; display: flex; flex-direction: column;
-            gap: 10px; flex: 1; }
-  .pbody h3 { font-size: 17px; }
-  .pbody p { color: var(--muted); font-size: 14px; flex: 1; }
-  .techrow { display: flex; flex-wrap: wrap; gap: 6px; }
-  .skillrow .tech { font-size: 14px; padding: 6px 14px; }
-  .tech { font-size: 12px; color: #a8c0ff; background: rgba(91,140,255,.12);
-           border-radius: 999px; padding: 3px 10px; }
-  .btnrow { display: flex; gap: 8px; margin-top: 4px; }
-  .btn { font-size: 13px; font-weight: 600; background: var(--accent);
-          color: #fff; padding: 7px 16px; border-radius: 8px; }
-  .btn.ghost { background: transparent; border: 1px solid var(--border);
-                color: var(--text); font-weight: 400; }
-  /* footer / contact */
-  footer { border-top: 1px solid var(--border); padding: 44px 0 26px; margin-top: 20px; }
-  .contact-details { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 30px; }
-  .cdetail { display: inline-flex; align-items: center; gap: 10px; color: var(--text);
-              background: var(--panel); border: 1px solid var(--border);
-              border-radius: 10px; padding: 12px 18px; font-size: 15px; transition: .15s; }
-  .cdetail:hover { border-color: var(--accent); color: var(--accent); }
-  .cicon { display: inline-flex; color: var(--accent); }
-  .footrow { display: flex; align-items: center; justify-content: space-between;
-              flex-wrap: wrap; gap: 16px; }
-  .fname { font-weight: 600; }
-  .ficons { display: flex; gap: 10px; flex-wrap: wrap; }
-  .ficon { display: inline-flex; align-items: center; justify-content: center;
-            width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--border);
-            color: var(--muted); background: var(--panel); transition: .15s; }
-  .ficon:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
-  .copy { color: var(--muted); font-size: 13px; margin-top: 20px; }
-  /* about */
-  .about-text { color: var(--muted); font-size: 17px; line-height: 1.75;
-                 max-width: 760px; }
-  /* featured cards */
-  .feat-grid { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
-  .project.feat { border-color: #33405f; }
-  .project.feat .pbody { background: linear-gradient(180deg, rgba(91,140,255,.05), transparent); }
-  .detailbtn { cursor: pointer; border: 1px solid var(--border); background: transparent;
-                color: var(--text); }
-  .detailbtn:hover { border-color: var(--accent); color: var(--accent); }
-  .project[data-detail] { cursor: pointer; }
-  /* detail modal */
-  .detailmodal { position: fixed; inset: 0; background: rgba(5,6,10,.9);
-                  display: none; z-index: 120; overflow-y: auto; padding: 40px 20px; }
-  .detailmodal.open { display: block; }
-  .dm-panel { max-width: 860px; margin: 0 auto; background: var(--panel);
-               border: 1px solid var(--border); border-radius: 18px; overflow: hidden; }
-  .dm-content { padding: 0 0 30px; }
-  .detail-hero { width: 100%; max-height: 420px; overflow: hidden; background: #10131c; }
-  .detail-hero .thumb { aspect-ratio: auto; cursor: default; max-height: 420px; }
-  .detail-hero img, .detail-hero video { width: 100%; max-height: 420px;
-                object-fit: contain; display: block; }
-  .dm-content .catbadge { margin: 22px 26px 0; }
-  .detail-title { font-size: 26px; margin: 12px 26px 6px; }
-  .detail-grid { display: grid; grid-template-columns: 1fr 240px; gap: 28px;
-                  padding: 12px 26px 0; }
-  .ds { margin-bottom: 22px; }
-  .ds-h { font: 600 12px/1 var(--mono); color: var(--accent); letter-spacing: .08em;
-           text-transform: uppercase; margin-bottom: 8px; }
-  .ds p { color: var(--muted); font-size: 15px; line-height: 1.7; }
-  .ds ul { color: var(--muted); font-size: 15px; line-height: 1.7; padding-left: 18px; }
-  .ds li { margin-bottom: 4px; }
-  .detail-info { background: var(--bg); border: 1px solid var(--border);
-                  border-radius: 12px; padding: 16px 18px; align-self: start; }
-  .pi-row { display: flex; justify-content: space-between; gap: 10px;
-             padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
-  .pi-row:last-child { border-bottom: 0; }
-  .pi-row span { color: var(--muted); }
-  /* experience, education, skills */
-  .plink.primary { background: var(--accent); border-color: var(--accent); color: #0c0e14; font-weight: 600; }
-  .plink.primary:hover { color: #0c0e14; filter: brightness(1.1); }
-  .job { display: grid; grid-template-columns: 190px 1fr; gap: 24px;
-          padding: 20px 0; border-top: 1px solid var(--border); }
-  .job .when { color: var(--muted); font: 13px/1.8 var(--mono); }
-  .job h3 { font-size: 17px; }
-  .job .org { color: var(--accent); font-size: 15px; }
-  .job ul { color: var(--muted); font-size: 15px; padding-left: 18px; margin-top: 8px; }
-  .skillgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
-  .skillbox { background: var(--panel); border: 1px solid var(--border);
-               border-radius: 14px; padding: 18px 20px; }
-  .skillbox h3 { font-size: 15px; margin-bottom: 12px; }
-  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  /* AI network background */
-  #ai-bg { position: absolute; inset: 0; width: 100%; height: 100%;
-            pointer-events: none; opacity: .55; }
-  .hero { position: relative; overflow: hidden; }
-  @media (max-width: 760px) {
-    .hero-grid { grid-template-columns: 1fr; }
-    .hero-visual { order: -1; }
-    .navrow { flex-direction: column; gap: 8px; padding: 10px 16px; }
-    .navlinks { gap: 4px 16px; flex-wrap: wrap; justify-content: center; }
-    .section, footer { scroll-margin-top: 100px; }
-    .job { grid-template-columns: 1fr; gap: 6px; }
-    .feat-grid { grid-template-columns: 1fr; }
-    .detail-grid { grid-template-columns: 1fr; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body { background: var(--bg); color: var(--text); font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  a { color: var(--accent); }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  nav { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; gap: 8px 24px; padding-top: 16px; padding-bottom: 16px; }
+  nav a { color: var(--muted); text-decoration: none; font-size: 15px; }
+  nav a:hover, nav .brand { color: var(--text); }
+  nav .brand { font-weight: 650; }
+  .navlinks { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+  .hero { padding: 84px 0 64px; }
+  .hero .wrap { display: grid; grid-template-columns: 1fr 230px; gap: 64px; align-items: center; }
+  .role { color: var(--accent); font-weight: 600; font-size: 18px; }
+  h1 { font-size: clamp(34px, 5vw, 52px); line-height: 1.12; letter-spacing: -.02em; margin: 10px 0 20px; text-wrap: balance; }
+  .lead { color: var(--muted); font-size: 19px; max-width: 640px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .btn { border: 1px solid var(--line); border-radius: 8px; padding: 10px 18px; color: var(--text); text-decoration: none; font-weight: 550; font-size: 15px; }
+  .btn:hover { border-color: var(--accent); }
+  .btn.main { background: var(--accent); border-color: var(--accent); color: #0d1016; }
+  .portrait { width: 230px; height: 286px; object-fit: cover; border-radius: 12px; display: block; }
+  .facts { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .facts dl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding-top: 24px; padding-bottom: 24px; }
+  .facts dt { color: var(--muted); font-size: 14px; }
+  .facts dd { font-weight: 600; }
+  section.block { padding: 76px 0 0; }
+  h2 { font-size: 30px; line-height: 1.2; letter-spacing: -.01em; }
+  .sub { color: var(--muted); max-width: 680px; margin-top: 10px; }
+  h3 { font-size: 18px; line-height: 1.35; }
+  .kind { color: var(--accent); font-size: 14px; font-weight: 600; }
+  .scope { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 56px; margin-top: 32px; }
+  .scope p { color: var(--muted); margin-top: 6px; }
+  .case { display: grid; grid-template-columns: 1.1fr 1fr; gap: 44px; align-items: center; padding: 40px 0; border-bottom: 1px solid var(--line); }
+  .case:last-child { border-bottom: 0; }
+  .case h3 { font-size: 24px; margin: 4px 0 16px; }
+  .case dt { font-weight: 600; font-size: 15px; }
+  .case dd { color: var(--muted); margin-bottom: 12px; }
+  .media { display: block; width: 100%; aspect-ratio: 16/9; padding: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #07090d; }
+  .media.white { background: #fff; }
+  .media:hover { border-color: var(--accent); }
+  .media img, .media video { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .card .media[data-detail="20"] video { object-fit: cover; object-position: 50% 85%; }
+  .more { background: none; border: 0; padding: 4px 0; color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 32px 24px; margin-top: 28px; }
+  .card h3 { margin-top: 14px; }
+  .card p { color: var(--muted); font-size: 15px; margin-top: 4px; }
+  details { margin-top: 36px; border-top: 1px solid var(--line); padding-top: 20px; }
+  summary { cursor: pointer; font-weight: 600; font-size: 17px; }
+  .job { display: grid; grid-template-columns: 190px 1fr; gap: 24px; padding: 26px 0; border-top: 1px solid var(--line); }
+  .jobs { margin-top: 28px; }
+  .when { color: var(--muted); font-size: 15px; }
+  .skill { font-weight: 600; }
+  .org { color: var(--accent); }
+  .job ul { color: var(--muted); padding-left: 18px; margin-top: 8px; }
+  .job li { margin-bottom: 3px; }
+  .job p { color: var(--muted); }
+  footer { border-top: 1px solid var(--line); margin-top: 84px; padding: 60px 0 36px; }
+  .copy { color: var(--muted); font-size: 14px; margin-top: 48px; }
+  dialog { width: min(860px, calc(100vw - 32px)); max-height: 88vh; margin: auto; padding: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); color: var(--text); overflow-y: auto; }
+  dialog::backdrop { background: rgba(4,6,10,.82); }
+  .close { position: sticky; top: 12px; float: right; margin: 12px 12px 0 0; z-index: 2; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 6px 14px; }
+  .detail-hero img, .detail-hero video { width: 100%; max-height: 440px; object-fit: contain; background: #07090d; display: block; }
+  #dm-content > .kind { margin: 24px 28px 0; }
+  .detail-title { font-size: 26px; margin: 4px 28px 18px; }
+  .detail-grid { padding: 0 28px 20px; }
+  .ds { margin-bottom: 20px; }
+  .ds-h { font-weight: 600; }
+  .ds p, .ds ul { color: var(--muted); }
+  .ds ul { padding-left: 18px; }
+  @media (max-width: 800px) {
+    html { scroll-padding-top: 104px; }
+    nav .wrap { flex-direction: column; padding-top: 10px; padding-bottom: 10px; }
+    .navlinks { justify-content: center; gap: 2px 18px; }
+    .hero { padding: 36px 0 44px; }
+    .hero .wrap { grid-template-columns: 1fr; gap: 28px; }
+    .portrait { order: -1; width: 132px; height: 164px; }
+    .lead { font-size: 17px; }
+    .facts dl { grid-template-columns: 1fr 1fr; }
+    .scope, .case, .job { grid-template-columns: 1fr; }
+    .case { gap: 22px; padding: 32px 0; }
+    .job { gap: 4px; }
+    section.block { padding-top: 60px; }
   }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
-  <nav class="topnav"><div class="wrap navrow">
-    <span class="brand">Syed Ahmad Ibtehaj Ali</span>
-    <div class="navlinks"><a href="#about">About</a><a href="#experience">Experience</a>
-      <a href="#featured">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
-  </div></nav>
-  <section class="hero" id="top">
-    <canvas id="ai-bg"></canvas>
-    <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <h1>Syed Ahmad Ibtehaj Ali</h1>
-      <div class="headline">Senior Computer Vision Engineer</div>
-      <p class="bio">I build vision systems for industry: automated inspection, defect detection, 3D perception and robot guidance, from camera and sensor integration to deployed software.</p>
-      <div class="loc">📍 Bari, Italy</div>
-      <div class="plinks"><a class="plink primary" href="mailto:ibtihajali67@gmail.com">Contact me</a><a class="plink" href="https://www.linkedin.com/in/syed-ahmad-ibtehaj-ali/" target="_blank" rel="noopener">LinkedIn</a><a class="plink" href="https://github.com/ibtehajali67" target="_blank" rel="noopener">GitHub</a></div>
+<nav><div class="wrap"><a class="brand" href="#top">Syed Ahmad Ibtehaj Ali</a>
+  <div class="navlinks"><a href="#featured">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></div></nav>
+<main id="top">
+  <header class="hero"><div class="wrap">
+    <div><p class="role">Senior Computer Vision Engineer</p>
+      <h1>Vision systems for industry, from camera to production</h1>
+      <p class="lead">I'm Syed Ahmad Ibtehaj Ali. I design and deliver inspection, 3D vision and robot guidance systems. I currently work at Tesmec Rail, and previously built machine vision for industrial robots at Alascom in Milan.</p>
+      <div class="actions"><a class="btn main" href="#featured">See my work</a><a class="btn" href="mailto:ibtihajali67@gmail.com">Email me</a><a class="btn" href="https://www.linkedin.com/in/syed-ahmad-ibtehaj-ali/" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/ibtehajali67" target="_blank" rel="noopener">GitHub</a></div></div>
+    <img class="portrait" src="assets/profile.jpg" width="447" height="556" alt="Portrait of Syed Ahmad Ibtehaj Ali">
+  </div></header>
+  <div class="facts"><dl class="wrap"><div><dt>Experience</dt><dd>6+ years</dd></div><div><dt>Current role</dt><dd>Tesmec Rail</dd></div><div><dt>Focus</dt><dd>Inspection and robotics</dd></div><div><dt>Based in</dt><dd>Bari, Italy</dd></div></dl></div>
+
+  <section class="block" id="about"><div class="wrap">
+    <h2>What I take ownership of</h2>
+    <p class="sub">A model is one part of a working vision system. I cover the full path from the first image to the result an operator or robot can use.</p>
+    <div class="scope">
+      <div><h3>Imaging and system design</h3><p>Camera selection, lighting, calibration and 2D/3D sensor setup, based on what the application has to measure.</p></div>
+      <div><h3>Models and algorithms</h3><p>Detection, segmentation, anomaly detection and 3D pose, using deep learning or classical vision where it fits better.</p></div>
+      <div><h3>Integration</h3><p>Connecting vision to robots, databases, backend services and the tools operators use.</p></div>
+      <div><h3>Production</h3><p>Data pipelines, validation and optimization for real-time, reliable operation.</p></div>
+    </div></div></section>
+
+  <section class="block" id="featured"><div class="wrap">
+    <h2>Selected work</h2>
+    <div>
+      <article class="case">
+        <button class="media" data-detail="18" aria-label="Open details: Robotic Palletization System"><img src="assets/proj_18_1784582685.webp" alt="Robotic Palletization System" loading="lazy"></button>
+        <div class="case-body"><div class="kind">Robotics</div><h3>Robotic palletization</h3>
+          <dl><dt>Problem</dt><dd>A robot can only stack boxes reliably if it knows where the pallet is, how it is rotated and where each box should go.</dd><dt>Approach</dt><dd>Segment the pallet in the camera image, extract its corner points and rotation angle, then plan box positions, gaps and layers.</dd><dt>Output</dt><dd>A desktop application where the operator sets pallet size, box dimensions and layer count.</dd></dl>
+          <button class="more" data-detail="18">Project details</button></div>
+      </article>
+      <article class="case">
+        <button class="media white" data-detail="6" aria-label="Open details: Industrial Anomaly Detection"><img src="assets/proj_6_1784581552.webp" alt="Industrial Anomaly Detection" loading="lazy"></button>
+        <div class="case-body"><div class="kind">Quality inspection</div><h3>Industrial anomaly detection</h3>
+          <dl><dt>Problem</dt><dd>Defects are rare and varied, so there are seldom enough labelled examples to train a conventional detector.</dd><dt>Approach</dt><dd>Train only on defect-free products and flag whatever deviates from normal, such as scratches and dents.</dd><dt>Output</dt><dd>A heatmap and an outlined region showing where the product looks abnormal.</dd></dl>
+          <button class="more" data-detail="6">Project details</button></div>
+      </article>
+      <article class="case">
+        <button class="media white" data-detail="19" aria-label="Open details: Color-Selective Bar Detection &amp; Orientation"><img src="assets/bars.jpg" alt="Color-Selective Bar Detection &amp; Orientation" loading="lazy"></button>
+        <div class="case-body"><div class="kind">Robot guidance</div><h3>Bar detection and orientation</h3>
+          <dl><dt>Problem</dt><dd>A picking robot needs to know which bars to take and how each one is oriented, while ignoring the black ones.</dd><dt>Approach</dt><dd>Segment the coloured bars, fit a rotated bounding box to each, and compute its tilt angle and centre point.</dd><dt>Output</dt><dd>A position and angle for each bar, ready for sorting and orientation-aware picking.</dd></dl>
+          <button class="more" data-detail="19">Project details</button></div>
+      </article>
+      <article class="case">
+        <button class="media" data-detail="14" aria-label="Open details: Industrial QR &amp; Barcode Detection"><video poster="assets/proj_14_1784581552.webp" src="assets/proj_14_1784581552.mp4" muted loop playsinline preload="none"></video></button>
+        <div class="case-body"><div class="kind">Identification</div><h3>QR and barcode reading</h3>
+          <dl><dt>Problem</dt><dd>Glare, viewing angle and motion blur make codes hard to read on a moving production line.</dd><dt>Approach</dt><dd>Configure industrial cameras and vision software for the reading conditions on the line.</dd><dt>Output</dt><dd>Decoded QR codes and barcodes for traceability, sorting and inventory.</dd></dl>
+          <button class="more" data-detail="14">Project details</button></div>
+      </article>
+    </div></div></section>
+
+  <section class="block" id="projects"><div class="wrap">
+    <h2>More industrial and robotics work</h2>
+    <div class="cards">
+        <article class="card"><button class="media" data-detail="2" aria-label="Open details: Textile Defect Detection"><img src="assets/proj_2_1784581552.webp" alt="Textile Defect Detection" loading="lazy"></button>
+          <div class="card-body"><h3>Textile defect detection</h3><p>Trained on a custom fabric dataset to separate good material from wrinkles, creases and weaving defects.</p></div></article>
+        <article class="card"><button class="media" data-detail="20" aria-label="Open details: Cheese Wheel Detection &amp; Counting"><video poster="assets/proj_20_1784581553.webp" src="assets/proj_20_1784581553.mp4" muted loop playsinline preload="none"></video></button>
+          <div class="card-body"><h3>Cheese wheel detection and counting</h3><p>Detects and counts cheese wheels from an overhead camera, with a confidence score for each detection.</p></div></article>
+        <article class="card"><button class="media" data-detail="13" aria-label="Open details: Chocolate &amp; Wood-Box Detection (Quality Control)"><video poster="assets/proj_13_1784581552.webp" src="assets/proj_13_1784581552.mp4" muted loop playsinline preload="none"></video></button>
+          <div class="card-body"><h3>Packaging quality control</h3><p>Counts products and boxes, and flags empty slots and items of the wrong size.</p></div></article>
+        <article class="card"><button class="media" data-detail="8" aria-label="Open details: Voice-Controlled Robot"><video poster="assets/proj_8_1784581552.webp" src="assets/proj_8_1784581552.mp4" muted loop playsinline preload="none"></video></button>
+          <div class="card-body"><h3>Voice-controlled robot</h3><p>Turns spoken commands into robot movement, combining speech recognition with motor control.</p></div></article>
     </div>
-    <div class="hero-visual">
-      <div class="frame">
-        <img src="assets/profile.jpg" width="447" height="556" alt="Portrait of Syed Ahmad Ibtehaj Ali">
-        <span class="corner tl"></span><span class="corner tr"></span>
-        <span class="corner bl"></span><span class="corner br"></span>
-        <div class="det-label">person · 0.99</div>
-      </div>
-    </div>
+    <details><summary>Other computer vision and AI projects (7)</summary>
+      <div class="cards">
+        <article class="card"><button class="media" data-detail="16" aria-label="Open details: Real-Time Person Tracking"><video poster="assets/proj_16_1784581552.webp" src="assets/proj_16_1784581552.mp4" muted loop playsinline preload="none"></video></button>
+          <div class="card-body"><h3>Real-time person tracking</h3><p>Follows a moving person through a video feed, including turns and partial occlusion.</p></div></article>
+        <article class="card"><button class="media" data-detail="7" aria-label="Open details: Vehicle &amp; Road-Weather Classification"><video poster="assets/proj_7_1784581552.webp" src="assets/proj_7_1784581552.mp4" muted loop playsinline preload="none"></video></button>
+          <div class="card-body"><h3>Vehicle and road-weather classification</h3><p>Recognises vehicle types in traffic footage and classifies rain, fog and snow.</p></div></article>
+        <article class="card"><button class="media white" data-detail="11" aria-label="Open details: Human Pose Detection"><img src="assets/proj_11_1784581552.webp" alt="Human Pose Detection" loading="lazy"></button>
+          <div class="card-body"><h3>Human pose detection</h3><p>Tracks body keypoints in images and video.</p></div></article>
+        <article class="card"><button class="media" data-detail="1" aria-label="Open details: Dental AI — Teeth Segmentation &amp; Shade Analysis"><img src="assets/proj_1_1784581552.webp" alt="Dental AI — Teeth Segmentation &amp; Shade Analysis" loading="lazy"></button>
+          <div class="card-body"><h3>Dental shade analysis</h3><p>Segments individual teeth and measures shade against a colour reference card.</p></div></article>
+        <article class="card"><button class="media" data-detail="25" aria-label="Open details: Conversational AI with 3D Talking Avatar"><video poster="assets/proj_25_1784581553.webp" src="assets/proj_25_1784581553.mp4" muted loop playsinline preload="none"></video></button>
+          <div class="card-body"><h3>Conversational 3D avatar</h3><p>Voice assistant with a 3D avatar animated in sync with its speech.</p></div></article>
+        <article class="card"><button class="media white" data-detail="21" aria-label="Open details: Virtual Try-On — Eyes, Earrings &amp; Necklaces"><img src="assets/proj_21_1784581553.jpg" alt="Virtual Try-On — Eyes, Earrings &amp; Necklaces" loading="lazy"></button>
+          <div class="card-body"><h3>Virtual try-on</h3><p>Uses facial landmarks to place accessories and recolour the iris on a photo.</p></div></article>
+        <article class="card"><button class="media white" data-detail="12" aria-label="Open details: Speech-to-Text &amp; Voice Analysis"><img src="assets/proj_12_1784581552.webp" alt="Speech-to-Text &amp; Voice Analysis" loading="lazy"></button>
+          <div class="card-body"><h3>Speech-to-text and voice analysis</h3><p>Transcribes speech and analyses speaker characteristics.</p></div></article>
+      </div></details>
   </div></section>
-  
-    <section id="about" class="section"><div class="wrap">
-      <div class="eyebrow">// About</div>
-      <h2>About Me</h2>
-      <p class="about-text">I am a Senior Computer Vision Engineer at Tesmec Rail with 6+ years of experience. Before that, I built industrial vision pipelines for defect detection, code reading and robotics at Alascom in Milan. I work across 2D and 3D cameras, deep learning models and the backend services that put them into use.</p>
-    </div></section>
-  
-    <section id="experience" class="section"><div class="wrap">
-      <div class="eyebrow">// Experience</div>
-      <h2>Work Experience</h2>
+
+  <section class="block" id="experience"><div class="wrap">
+    <h2>Experience</h2>
+    <div class="jobs">
       <div class="job"><div class="when">Feb 2025 – Present</div><div>
         <h3>Senior Computer Vision Engineer</h3><div class="org">Tesmec Rail · Italy</div>
         <ul><li>Design, develop and manage end-to-end AI vision systems for industrial and railway infrastructure applications</li><li>Develop AI-driven inspection and defect detection solutions</li><li>Manage data pipelines, including collection, processing, validation and quality</li><li>Integrate vision systems with databases, backend services and industrial platforms</li><li>Optimize AI solutions for real-time processing and reliability in production</li></ul>
@@ -287,483 +211,180 @@
         <h3>Computer Vision Engineer</h3><div class="org">KICS, UET Lahore · Pakistan</div>
         <ul><li>Designed and trained CNN architectures in a computer vision research lab</li><li>Built number plate recognition with Faster R-CNN and face-based attendance with Mask R-CNN</li></ul>
       </div></div>
-    </div></section>
-    <section id="education" class="section"><div class="wrap">
-      <div class="eyebrow">// Education</div>
-      <h2>Education, Certificates &amp; Languages</h2>
-      <div class="job"><div class="when">2016 – 2020</div><div>
-        <h3>BSc in Computer Science</h3><div class="org">University of Engineering &amp; Technology (UET), Lahore</div>
-        <ul><li>GPA: 3.45</li></ul>
-      </div></div>
-      <div class="job"><div class="when">Aug 2019 – May 2020</div><div>
-        <h3>Driver Activities Detection &amp; Monitoring System</h3><div class="org">Final-year project · Sponsored by Ignite National Technology Fund</div>
-        <ul><li>Deep learning system that detects smoking, drowsiness, drinking and phone use while driving</li></ul>
-      </div></div>
-      <div class="job"><div class="when">2019 – 2020</div><div>
-        <h3>President, CODATOR</h3><div class="org">Computer Science society, UET Lahore</div>
-        <ul><li>Led the department's student computer science society</li></ul>
-      </div></div>
-      <div class="job"><div class="when">Certificates</div><div>
-        <h3>Deep learning courses</h3><div class="org">Coursera</div>
-        <ul><li>Deep Learning with PyTorch: Object Localization (2023)</li><li>Neural Networks and Deep Learning (2023)</li><li>Structuring Machine Learning Projects (2023)</li><li>Improving Deep Neural Networks (2021)</li></ul>
-      </div></div>
-      <div class="job"><div class="when">Languages</div><div>
-        <h3>English, Italian, Urdu</h3>
-        <ul><li>English: professional working proficiency (C1)</li><li>Italian: elementary (A2)</li><li>Urdu: native</li></ul>
-      </div></div>
-    </div></section>
-    <section id="featured" class="section"><div class="wrap">
-      <div class="eyebrow">// 01 — Featured work</div>
-      <h2>Featured Projects</h2>
-      <div class="grid feat-grid">
-      <article class="project feat" data-category="Robotics &amp; Automation" data-detail="18">
-        <div class="thumb" data-zoom data-src="assets/proj_18_1784582685.webp" data-title="Robotic Palletization System"><img src="assets/proj_18_1784582685.webp" alt="Robotic Palletization System" loading="lazy"><div class=zoomhint>🔍</div></div>
-        <div class="pbody">
-          <div class="catbadge">Robotics &amp; Automation</div>
-          <h3>Robotic Palletization System</h3>
-          <p>Vision and planning software for a palletizing cell. It finds the pallet's corners and rotation from a camera image, then plans box positions and layers from settings the operator enters in a desktop app.</p>
-          <div class="btnrow"><button class="btn detailbtn" data-detail="18">View details →</button></div>
-        </div>
-      </article>
-      <article class="project feat" data-category="Industrial AI" data-detail="6">
-        <div class="thumb" data-zoom data-src="assets/proj_6_1784581552.webp" data-title="Industrial Anomaly Detection"><img src="assets/proj_6_1784581552.webp" alt="Industrial Anomaly Detection" loading="lazy"><div class=zoomhint>🔍</div></div>
-        <div class="pbody">
-          <div class="catbadge">Industrial AI</div>
-          <h3>Industrial Anomaly Detection</h3>
-          <p>Vision-based quality control that learns what a normal product looks like and flags scratches, dents and defects on the production line — no labelled defect data needed.</p>
-          <div class="btnrow"><button class="btn detailbtn" data-detail="6">View details →</button></div>
-        </div>
-      </article>
-      <article class="project feat" data-category="Industrial AI" data-detail="2">
-        <div class="thumb" data-zoom data-src="assets/proj_2_1784581552.webp" data-title="Textile Defect Detection"><img src="assets/proj_2_1784581552.webp" alt="Textile Defect Detection" loading="lazy"><div class=zoomhint>🔍</div></div>
-        <div class="pbody">
-          <div class="catbadge">Industrial AI</div>
-          <h3>Textile Defect Detection</h3>
-          <p>An anomaly-detection approach for fabric quality control: trained a model on a custom clothes dataset to separate good fabric from wrinkles, creases and weaving defects, learning only from defect-free samples.</p>
-          <div class="btnrow"><button class="btn detailbtn" data-detail="2">View details →</button></div>
-        </div>
-      </article>
-      <article class="project feat" data-category="Industrial AI" data-detail="19">
-        <div class="thumb" data-zoom data-src="assets/proj_19_1784581553.jpg" data-title="Color-Selective Bar Detection &amp; Orientation"><img src="assets/proj_19_1784581553.jpg" alt="Color-Selective Bar Detection &amp; Orientation" loading="lazy"><div class=zoomhint>🔍</div></div>
-        <div class="pbody">
-          <div class="catbadge">Industrial AI</div>
-          <h3>Color-Selective Bar Detection &amp; Orientation</h3>
-          <p>Detects colored bars on a conveyor while ignoring black ones, then segments each bar, draws its bounding box, and computes its tilt angle and center point — used for sorting and orientation-aware robotic pickup.</p>
-          <div class="btnrow"><button class="btn detailbtn" data-detail="19">View details →</button></div>
-        </div>
-      </article>
-      <article class="project feat" data-category="Industrial AI" data-detail="14">
-        <div class="thumb" style="aspect-ratio:1342/720" data-zoom data-src="assets/proj_14_1784581552.mp4" data-video data-title="Industrial QR &amp; Barcode Detection"><video src="assets/proj_14_1784581552.mp4" muted loop playsinline preload="none"></video><div class=zoomhint>🔍</div></div>
-        <div class="pbody">
-          <div class="catbadge">Industrial AI</div>
-          <h3>Industrial QR &amp; Barcode Detection</h3>
-          <p>High-speed QR and barcode reading on industrial cameras, robust to glare, angle and motion blur.</p>
-          <div class="btnrow"><button class="btn detailbtn" data-detail="14">View details →</button></div>
-        </div>
-      </article>
-      <article class="project feat" data-category="Human AI" data-detail="16">
-        <div class="thumb" style="aspect-ratio:360/640" data-zoom data-src="assets/proj_16_1784581552.mp4" data-video data-title="Real-Time Person Tracking"><video src="assets/proj_16_1784581552.mp4" muted loop playsinline preload="none"></video><div class=zoomhint>🔍</div></div>
-        <div class="pbody">
-          <div class="catbadge">Human AI</div>
-          <h3>Real-Time Person Tracking</h3>
-          <p>Live tracking of a moving person across a video feed: the model locks onto the subject and keeps a stable bounding box through motion, turns and partial occlusion, frame by frame in real time.</p>
-          <div class="btnrow"><button class="btn detailbtn" data-detail="16">View details →</button></div>
-        </div>
-      </article></div>
-    </div></section>
-  <section id="projects" class="section"><div class="wrap">
-    <div class="eyebrow">// 02 — More work</div>
-    <h2>More Projects</h2>
-    <div class="catfilters"><button class="catfilter active" data-filter="">All</button><button class="catfilter" data-filter="Human AI">Human AI</button><button class="catfilter" data-filter="Robotics &amp; Automation">Robotics &amp; Automation</button><button class="catfilter" data-filter="Industrial AI">Industrial AI</button><button class="catfilter" data-filter="Healthcare AI">Healthcare AI</button><button class="catfilter" data-filter="Vision AI Safety">Vision AI Safety</button></div>
-    <div class="grid">
-      <article class="project" data-category="Industrial AI" data-detail="20">
-        <div class="thumb" style="aspect-ratio:478/850" data-zoom data-src="assets/proj_20_1784581553.mp4" data-video data-title="Cheese Wheel Detection &amp; Counting"><video src="assets/proj_20_1784581553.mp4" muted loop playsinline preload="none"></video><div class=zoomhint>🔍</div></div>
-        <div class="pbody">
-          <div class="catbadge">Industrial AI</div>
-          <h3>Cheese Wheel Detection &amp; Counting</h3>
-          <p>Object detector that spots and counts cheese wheels on a production line from an overhead camera, with confidence scores per detection — for automated inventory and packaging counts.</p>
-          <div class="btnrow"><button class="btn detailbtn" data-detail="20">View details →</button></div>
-        </div>
-      </article>
-      <article class="project" data-category="Industrial AI" data-detail="13">
-        <div class="thumb" style="aspect-ratio:1366/768" data-zoom data-src="assets/proj_13_1784581552.mp4" data-video data-title="Chocolate &amp; Wood-Box Detection (Quality Control)"><video src="assets/proj_13_1784581552.mp4" muted loop playsinline preload="none"></video><div class=zoomhint>🔍</div></div>
-        <div class="pbody">
-          <div class="catbadge">Industrial AI</div>
-          <h3>Chocolate &amp; Wood-Box Detection (Quality Control)</h3>
-          <p>Production-line detector that counts and checks chocolates and wooden boxes, spotting empty slots and size outliers for automated packaging QC.</p>
-          <div class="btnrow"><button class="btn detailbtn" data-detail="13">View details →</button></div>
-        </div>
-      </article>
-      <article class="project" data-category="Robotics &amp; Automation" data-detail="8">
-        <div class="thumb" style="aspect-ratio:640/360" data-zoom data-src="assets/proj_8_1784581552.mp4" data-video data-title="Voice-Controlled Robot"><video src="assets/proj_8_1784581552.mp4" muted loop playsinline preload="none"></video><div class=zoomhint>🔍</div></div>
-        <div class="pbody">
-          <div class="catbadge">Robotics &amp; Automation</div>
-          <h3>Voice-Controlled Robot</h3>
-          <p>A robot that listens: spoken commands are transcribed and mapped to movement in real time, combining speech recognition with motor control.</p>
-          <div class="btnrow"><button class="btn detailbtn" data-detail="8">View details →</button></div>
-        </div>
-      </article>
-      <article class="project" data-category="Healthcare AI" data-detail="1">
-        <div class="thumb" data-zoom data-src="assets/proj_1_1784581552.webp" data-title="Dental AI — Teeth Segmentation &amp; Shade Analysis"><img src="assets/proj_1_1784581552.webp" alt="Dental AI — Teeth Segmentation &amp; Shade Analysis" loading="lazy"><div class=zoomhint>🔍</div></div>
-        <div class="pbody">
-          <div class="catbadge">Healthcare AI</div>
-          <h3>Dental AI — Teeth Segmentation &amp; Shade Analysis</h3>
-          <p>Dental whitening MVP: measures individual teeth shade in smile photos and calibrates colors against a standard color reference card so shade measurements stay consistent across different cameras and lighting conditions.</p>
-          <div class="btnrow"><button class="btn detailbtn" data-detail="1">View details →</button></div>
-        </div>
-      </article>
-      <article class="project" data-category="Vision AI Safety" data-detail="7">
-        <div class="thumb" style="aspect-ratio:721/406" data-zoom data-src="assets/proj_7_1784581552.mp4" data-video data-title="Vehicle &amp; Road-Weather Classification"><video src="assets/proj_7_1784581552.mp4" muted loop playsinline preload="none"></video><div class=zoomhint>🔍</div></div>
-        <div class="pbody">
-          <div class="catbadge">Vision AI Safety</div>
-          <h3>Vehicle &amp; Road-Weather Classification</h3>
-          <p>Video classification models that recognise vehicle types in traffic footage and classify road weather conditions (rain, fog, snow) for driver-assistance use cases.</p>
-          <div class="btnrow"><button class="btn detailbtn" data-detail="7">View details →</button></div>
-        </div>
-      </article>
-      <article class="project" data-category="Human AI" data-detail="11">
-        <div class="thumb" data-zoom data-src="assets/proj_11_1784581552.webp" data-title="Human Pose Detection"><img src="assets/proj_11_1784581552.webp" alt="Human Pose Detection" loading="lazy"><div class=zoomhint>🔍</div></div>
-        <div class="pbody">
-          <div class="catbadge">Human AI</div>
-          <h3>Human Pose Detection</h3>
-          <p>Skeleton-based pose estimation that tracks body keypoints in images and video — the building block for gesture control, fitness tracking and safety monitoring.</p>
-          <div class="btnrow"><button class="btn detailbtn" data-detail="11">View details →</button></div>
-        </div>
-      </article>
-      <article class="project" data-category="Human AI" data-detail="25">
-        <div class="thumb" style="aspect-ratio:478/414" data-zoom data-src="assets/proj_25_1784581553.mp4" data-video data-title="Conversational AI with 3D Talking Avatar"><video src="assets/proj_25_1784581553.mp4" muted loop playsinline preload="none"></video><div class=zoomhint>🔍</div></div>
-        <div class="pbody">
-          <div class="catbadge">Human AI</div>
-          <h3>Conversational AI with 3D Talking Avatar</h3>
-          <p>An interactive voice assistant that listens to spoken questions, replies in natural language, and animates a lifelike 3D avatar face in sync with the conversation — combining speech recognition, conversational AI, and real-time facial animation.</p>
-          <div class="btnrow"><button class="btn detailbtn" data-detail="25">View details →</button></div>
-        </div>
-      </article>
-      <article class="project" data-category="Human AI" data-detail="21">
-        <div class="thumb" data-zoom data-src="assets/proj_21_1784581553.jpg" data-title="Virtual Try-On — Eyes, Earrings &amp; Necklaces"><img src="assets/proj_21_1784581553.jpg" alt="Virtual Try-On — Eyes, Earrings &amp; Necklaces" loading="lazy"><div class=zoomhint>🔍</div></div>
-        <div class="pbody">
-          <div class="catbadge">Human AI</div>
-          <h3>Virtual Try-On — Eyes, Earrings &amp; Necklaces</h3>
-          <p>AR-style beauty try-on: detects facial landmarks to recolor the iris (virtual contact lenses) and naturally blend earrings, necklaces and lipstick onto a face photo, respecting head pose and lighting.</p>
-          <div class="btnrow"><button class="btn detailbtn" data-detail="21">View details →</button></div>
-        </div>
-      </article>
-      <article class="project" data-category="Human AI" data-detail="12">
-        <div class="thumb" data-zoom data-src="assets/proj_12_1784581552.webp" data-title="Speech-to-Text &amp; Voice Analysis"><img src="assets/proj_12_1784581552.webp" alt="Speech-to-Text &amp; Voice Analysis" loading="lazy"><div class=zoomhint>🔍</div></div>
-        <div class="pbody">
-          <div class="catbadge">Human AI</div>
-          <h3>Speech-to-Text &amp; Voice Analysis</h3>
-          <p>Audio AI pipeline: transcribes speech to text and analyses speaker characteristics from voice features.</p>
-          <div class="btnrow"><button class="btn detailbtn" data-detail="12">View details →</button></div>
-        </div>
-      </article></div>
-  </div></section>
-  
-    <section id="skills" class="section"><div class="wrap">
-      <div class="eyebrow">// 03 — Capabilities</div>
-      <h2>Skills</h2>
-      <div class="skillgrid">
-        <div class="skillbox"><h3>Computer Vision</h3><div class="techrow"><span class="tech">OpenCV</span><span class="tech">YOLO</span><span class="tech">MMDetection</span><span class="tech">Detectron2</span><span class="tech">Vision Transformers</span><span class="tech">Object tracking</span><span class="tech">Anomaly detection</span><span class="tech">OCR</span></div></div>
-        <div class="skillbox"><h3>3D &amp; Industrial Vision</h3><div class="techrow"><span class="tech">Camera calibration</span><span class="tech">Lighting design</span><span class="tech">Halcon</span><span class="tech">Mech-Mind</span><span class="tech">Point clouds</span><span class="tech">3D pose estimation</span><span class="tech">Photoneo PhoXi</span><span class="tech">Intel RealSense</span><span class="tech">Basler</span><span class="tech">Hikrobot</span><span class="tech">Teledyne Dalsa</span><span class="tech">Keyence</span><span class="tech">Cognex</span></div></div>
-        <div class="skillbox"><h3>Deep Learning</h3><div class="techrow"><span class="tech">PyTorch</span><span class="tech">TensorFlow</span><span class="tech">Keras</span><span class="tech">Segmentation</span><span class="tech">Time-series forecasting</span><span class="tech">NLP</span></div></div>
-        <div class="skillbox"><h3>Software &amp; Deployment</h3><div class="techrow"><span class="tech">Python</span><span class="tech">C++</span><span class="tech">C#</span><span class="tech">SQL</span><span class="tech">FastAPI</span><span class="tech">Django</span><span class="tech">Docker</span><span class="tech">REST APIs</span><span class="tech">Linux</span></div></div>
-      </div>
-    </div></section>
-  <footer id="contact"><div class="wrap">
-    <div class="eyebrow">// Get in touch</div>
-    <h2 style="margin-bottom:18px">Contact</h2>
-    <div class="contact-details">
-      <a class="cdetail" href="mailto:ibtihajali67@gmail.com"><span class="cicon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="m4 6 8 7 8-7"/></svg></span>ibtihajali67@gmail.com</a>
-    </div>
-    <div class="footrow">
-      <div class="fname">Syed Ahmad Ibtehaj Ali</div>
-      <div class="ficons"><a class="ficon" href="https://www.linkedin.com/in/syed-ahmad-ibtehaj-ali/" target="_blank" rel="noopener" title="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-3.96 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.68-2.91V8.48z"/></svg></a><a class="ficon" href="https://github.com/ibtehajali67" target="_blank" rel="noopener" title="GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.1 3.29 9.43 7.86 10.96.57.1.78-.25.78-.55v-1.94c-3.2.7-3.87-1.36-3.87-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.7 5.38-5.27 5.67.42.36.78 1.08.78 2.18v3.23c0 .3.2.66.79.55A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg></a></div>
-    </div>
-    <div class="copy">© Syed Ahmad Ibtehaj Ali. Built with computer vision &amp; curiosity.</div>
-  </div></footer>
-  <div class="lightbox" id="lightbox">
-    <button class="lb-close" aria-label="Close">✕</button>
-    <div id="lb-content"></div>
-  </div>
-  <div class="detailmodal" id="detailmodal">
-    <button class="lb-close" aria-label="Close" id="dm-close">✕</button>
-    <div class="dm-panel"><div class="dm-content" id="dm-content"></div></div>
-  </div>
-  
+    </div></div></section>
+
+  <section class="block" id="skills"><div class="wrap">
+    <h2>Technical skills</h2>
+    <div class="jobs">
+      <div class="job"><div class="skill">Vision and deep learning</div><div><p>PyTorch, TensorFlow, OpenCV, YOLO, MMDetection, Detectron2, Vision Transformers</p></div></div>
+      <div class="job"><div class="skill">Industrial and 3D vision</div><div><p>Halcon, Mech-Mind, SensoPart, point clouds, 3D pose estimation, camera calibration, lighting design</p></div></div>
+      <div class="job"><div class="skill">Cameras and scanners</div><div><p>Basler, Hikrobot, Teledyne Dalsa, Keyence, Cognex, Photoneo PhoXi, Intel RealSense</p></div></div>
+      <div class="job"><div class="skill">Software and deployment</div><div><p>Python, C++, C#, SQL, FastAPI, Django, REST APIs, Docker, Linux</p></div></div>
+    </div></div></section>
+
+  <section class="block" id="education"><div class="wrap">
+    <h2>Education</h2>
+    <div class="jobs">
+      <div class="job"><div class="when">2016 – 2020</div><div><h3>BSc in Computer Science</h3><div class="org">University of Engineering &amp; Technology (UET), Lahore</div><p>GPA 3.45. Final-year project: a driver monitoring system sponsored by Ignite National Technology Fund.</p></div></div>
+      <div class="job"><div class="when">2021 – 2023</div><div><h3>Deep learning certificates</h3><div class="org">Coursera</div><p>PyTorch object localization, neural networks and deep learning, structuring machine learning projects, improving deep neural networks.</p></div></div>
+      <div class="job"><div class="when">Languages</div><div><h3>English (C1), Italian (A2), Urdu (native)</h3></div></div>
+    </div></div></section>
+</main>
+<footer id="contact"><div class="wrap">
+  <h2>Contact</h2>
+  <p class="sub">For roles or projects in inspection, 3D vision or robotics, email is the best way to reach me.</p>
+  <div class="actions"><a class="btn main" href="mailto:ibtihajali67@gmail.com">ibtihajali67@gmail.com</a><a class="btn" href="https://www.linkedin.com/in/syed-ahmad-ibtehaj-ali/" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/ibtehajali67" target="_blank" rel="noopener">GitHub</a></div>
+  <p class="copy">© Syed Ahmad Ibtehaj Ali</p>
+</div></footer>
+<dialog id="detail" aria-label="Project details"><button class="close" id="dm-close">Close</button><div id="dm-content"></div></dialog>
       <template id="detail-16">
-        <div class="detail-hero"><div class="thumb" data-src="assets/proj_16_1784581552.mp4" data-video data-title="Real-Time Person Tracking"><video src="assets/proj_16_1784581552.mp4" muted loop playsinline autoplay preload="metadata"></video></div></div>
-        <div class="catbadge">Human AI</div>
+        <div class="detail-hero"><div class="thumb" data-src="assets/proj_16_1784581552.mp4" data-video data-title="Real-Time Person Tracking"><video poster="assets/proj_16_1784581552.webp" src="assets/proj_16_1784581552.mp4" muted loop playsinline autoplay preload="metadata"></video></div></div>
+        <div class="kind">Human AI</div>
         <h2 class="detail-title">Real-Time Person Tracking</h2>
         <div class="detail-grid">
-          <div class="detail-main"><div class="ds"><div class="ds-h">Overview</div><p>A real-time tracking system that locks onto a moving person in a video feed and follows them smoothly, keeping a stable box around them through motion, turns and brief obstructions.</p></div><div class="ds"><div class="ds-h">Problem</div><p>Following a specific person across a live video is hard when they move quickly, turn away, or are briefly blocked by objects or other people — most systems lose the target.</p></div><div class="ds"><div class="ds-h">Solution</div><p>The system continuously locates the subject frame by frame and maintains a steady lock even through rapid movement, direction changes and partial occlusion, so the target is never lost.</p></div><div class="ds"><div class="ds-h">Key Features</div><ul><li>Continuous real-time person tracking</li><li>Stable lock through turns and motion</li><li>Recovers after partial occlusion</li><li>Smooth frame-by-frame following</li></ul></div><div class="ds"><div class="ds-h">Applications</div><ul><li>Security and surveillance</li><li>Retail analytics and footfall</li><li>Sports and performance analysis</li><li>Robotics and follow-me systems</li></ul></div><div class="ds"><div class="ds-h">Results</div><p>Delivers reliable, stable tracking of a moving subject in real time, providing a dependable foundation for monitoring, analytics and autonomous following.</p></div><div class="ds"><div class="ds-h">Future Improvements</div><ul><li>Multi-target tracking in crowds</li><li>Re-identification after long absences</li><li>On-device edge deployment</li></ul></div></div>
-          <aside class="detail-info"><div class="ds-h">Project Information</div><div class="pi-row"><span>Category</span><b>Human AI</b></div><div class="pi-row"><span>Status</span><b>Completed</b></div></aside>
+          <div class="detail-main"><div class="ds"><div class="ds-h">Overview</div><p>A real-time tracking system that locks onto a moving person in a video feed and follows them smoothly, keeping a stable box around them through motion, turns and brief obstructions.</p></div><div class="ds"><div class="ds-h">Problem</div><p>Following a specific person across a live video is hard when they move quickly, turn away, or are briefly blocked by objects or other people — most systems lose the target.</p></div><div class="ds"><div class="ds-h">Solution</div><p>The system continuously locates the subject frame by frame and maintains a steady lock even through rapid movement, direction changes and partial occlusion.</p></div><div class="ds"><div class="ds-h">Key Features</div><ul><li>Continuous real-time person tracking</li><li>Stable lock through turns and motion</li><li>Recovers after partial occlusion</li><li>Smooth frame-by-frame following</li></ul></div><div class="ds"><div class="ds-h">Applications</div><ul><li>Security and surveillance</li><li>Retail analytics and footfall</li><li>Sports and performance analysis</li><li>Robotics and follow-me systems</li></ul></div></div>
         </div>
       </template>
       <template id="detail-18">
         <div class="detail-hero"><div class="thumb" data-src="assets/proj_18_1784582685.webp" data-title="Robotic Palletization System"><img src="assets/proj_18_1784582685.webp" alt="Robotic Palletization System" loading="lazy"></div></div>
-        <div class="catbadge">Robotics &amp; Automation</div>
+        <div class="kind">Robotics &amp; Automation</div>
         <h2 class="detail-title">Robotic Palletization System</h2>
         <div class="detail-grid">
-          <div class="detail-main"><div class="ds"><div class="ds-h">Overview</div><p>An end-to-end vision system that lets a robotic cell pick, place and stack boxes onto pallets automatically, guided by a live camera and an operator-friendly control screen.</p></div><div class="ds"><div class="ds-h">Problem</div><p>Manual palletizing is slow, physically demanding and inconsistent. Getting a robot to stack boxes reliably requires knowing exactly where the pallet is, how it is rotated, and the smartest way to arrange every box for a stable, space-efficient load.</p></div><div class="ds"><div class="ds-h">Solution</div><p>The system detects the pallet and its exact position and rotation from a live camera feed, then a smart palletization planner calculates the optimal placement of every box across layers. Operators simply enter pallet size, box dimensions and layer count on a simple screen, and the robot does the rest.</p></div><div class="ds"><div class="ds-h">Key Features</div><ul><li>Automatic pallet detection with position and rotation</li><li>Optimized box-stacking plan for stability and space</li><li>Operator control panel for pallet and box settings</li><li>Live camera guidance for precise robot placement</li></ul></div><div class="ds"><div class="ds-h">Applications</div><ul><li>Warehouse and logistics automation</li><li>Manufacturing end-of-line packaging</li><li>Distribution and fulfilment centres</li></ul></div><div class="ds"><div class="ds-h">Results</div><p>Enables fully automated, repeatable palletizing that maximizes how tightly boxes are stacked while keeping loads stable — reducing manual handling and improving throughput.</p></div><div class="ds"><div class="ds-h">Future Improvements</div><ul><li>Support for mixed box sizes on the same pallet</li><li>Real-time load-stability feedback</li><li>Integration with warehouse management systems</li></ul></div></div>
-          <aside class="detail-info"><div class="ds-h">Project Information</div><div class="pi-row"><span>Category</span><b>Robotics &amp; Automation</b></div><div class="pi-row"><span>Status</span><b>Completed</b></div></aside>
+          <div class="detail-main"><div class="ds"><div class="ds-h">Overview</div><p>An end-to-end vision system that lets a robotic cell pick, place and stack boxes onto pallets automatically, guided by a live camera and an operator-friendly control screen.</p></div><div class="ds"><div class="ds-h">Problem</div><p>Manual palletizing is slow, physically demanding and inconsistent. Getting a robot to stack boxes reliably requires knowing exactly where the pallet is, how it is rotated, and the smartest way to arrange every box for a stable, space-efficient load.</p></div><div class="ds"><div class="ds-h">Solution</div><p>The system detects the pallet and its exact position and rotation from a live camera feed, then a smart palletization planner calculates the optimal placement of every box across layers. Operators simply enter pallet size, box dimensions and layer count on a simple screen, and the robot does the rest.</p></div><div class="ds"><div class="ds-h">Key Features</div><ul><li>Automatic pallet detection with position and rotation</li><li>Optimized box-stacking plan for stability and space</li><li>Operator control panel for pallet and box settings</li><li>Live camera guidance for precise robot placement</li></ul></div><div class="ds"><div class="ds-h">Applications</div><ul><li>Warehouse and logistics automation</li><li>Manufacturing end-of-line packaging</li><li>Distribution and fulfilment centres</li></ul></div></div>
         </div>
       </template>
       <template id="detail-19">
-        <div class="detail-hero"><div class="thumb" data-src="assets/proj_19_1784581553.jpg" data-title="Color-Selective Bar Detection &amp; Orientation"><img src="assets/proj_19_1784581553.jpg" alt="Color-Selective Bar Detection &amp; Orientation" loading="lazy"></div></div>
-        <div class="catbadge">Industrial AI</div>
+        <div class="detail-hero"><div class="thumb" data-src="assets/bars.jpg" data-title="Color-Selective Bar Detection &amp; Orientation"><img src="assets/bars.jpg" alt="Color-Selective Bar Detection &amp; Orientation" loading="lazy"></div></div>
+        <div class="kind">Industrial AI</div>
         <h2 class="detail-title">Color-Selective Bar Detection &amp; Orientation</h2>
         <div class="detail-grid">
-          <div class="detail-main"><div class="ds"><div class="ds-h">Overview</div><p>A vision system that detects coloured items on a conveyor, ignores unwanted ones, and measures each item&#x27;s orientation for precise robotic handling.</p></div><div class="ds"><div class="ds-h">Problem</div><p>Sorting and picking items on a conveyor requires knowing not just where each item is, but which ones to pick and how they are oriented for a robot to grab them correctly.</p></div><div class="ds"><div class="ds-h">Solution</div><p>The system selectively detects items by colour, ignores the ones that should be skipped, and measures each item&#x27;s tilt angle and centre point so a robot can pick and orient it accurately.</p></div><div class="ds"><div class="ds-h">Key Features</div><ul><li>Colour-selective item detection</li><li>Ignores unwanted items</li><li>Measures tilt angle and centre point</li><li>Supports orientation-aware picking</li></ul></div><div class="ds"><div class="ds-h">Applications</div><ul><li>Automated sorting</li><li>Robotic pick-and-place</li><li>Conveyor-based production</li></ul></div><div class="ds"><div class="ds-h">Results</div><p>Enables accurate, orientation-aware sorting and picking, letting robots handle items precisely by colour and angle.</p></div><div class="ds"><div class="ds-h">Future Improvements</div><ul><li>Handling overlapping items</li><li>More colour and shape categories</li><li>Faster conveyor speeds</li></ul></div></div>
-          <aside class="detail-info"><div class="ds-h">Project Information</div><div class="pi-row"><span>Category</span><b>Industrial AI</b></div><div class="pi-row"><span>Status</span><b>Completed</b></div></aside>
+          <div class="detail-main"><div class="ds"><div class="ds-h">Overview</div><p>A vision system that detects coloured items on a conveyor, ignores unwanted ones, and measures each item&#x27;s orientation for precise robotic handling.</p></div><div class="ds"><div class="ds-h">Problem</div><p>Sorting and picking items on a conveyor requires knowing not just where each item is, but which ones to pick and how they are oriented for a robot to grab them correctly.</p></div><div class="ds"><div class="ds-h">Solution</div><p>The system selectively detects items by colour, ignores the ones that should be skipped, and measures each item&#x27;s tilt angle and centre point so a robot can pick and orient it accurately.</p></div><div class="ds"><div class="ds-h">Key Features</div><ul><li>Colour-selective item detection</li><li>Ignores unwanted items</li><li>Measures tilt angle and centre point</li><li>Supports orientation-aware picking</li></ul></div><div class="ds"><div class="ds-h">Applications</div><ul><li>Automated sorting</li><li>Robotic pick-and-place</li><li>Conveyor-based production</li></ul></div></div>
         </div>
       </template>
       <template id="detail-20">
-        <div class="detail-hero"><div class="thumb" data-src="assets/proj_20_1784581553.mp4" data-video data-title="Cheese Wheel Detection &amp; Counting"><video src="assets/proj_20_1784581553.mp4" muted loop playsinline autoplay preload="metadata"></video></div></div>
-        <div class="catbadge">Industrial AI</div>
+        <div class="detail-hero"><div class="thumb" data-src="assets/proj_20_1784581553.mp4" data-video data-title="Cheese Wheel Detection &amp; Counting"><video poster="assets/proj_20_1784581553.webp" src="assets/proj_20_1784581553.mp4" muted loop playsinline autoplay preload="metadata"></video></div></div>
+        <div class="kind">Industrial AI</div>
         <h2 class="detail-title">Cheese Wheel Detection &amp; Counting</h2>
         <div class="detail-grid">
-          <div class="detail-main"><div class="ds"><div class="ds-h">Overview</div><p>A vision system that detects and counts products on a production line from an overhead camera, with a confidence score for every detection.</p></div><div class="ds"><div class="ds-h">Problem</div><p>Counting products accurately on a moving line is difficult by eye and prone to error, yet accurate counts are essential for inventory and packaging.</p></div><div class="ds"><div class="ds-h">Solution</div><p>The system spots and counts each product from an overhead view and reports how confident it is in every detection, giving reliable automated counts.</p></div><div class="ds"><div class="ds-h">Key Features</div><ul><li>Automatic product detection and counting</li><li>Per-detection confidence scores</li><li>Overhead-camera operation</li><li>Continuous line monitoring</li></ul></div><div class="ds"><div class="ds-h">Applications</div><ul><li>Inventory management</li><li>Automated packaging counts</li><li>Production-line monitoring</li></ul></div><div class="ds"><div class="ds-h">Results</div><p>Provides accurate, automated product counting that improves inventory accuracy and reduces packaging errors.</p></div><div class="ds"><div class="ds-h">Future Improvements</div><ul><li>Multi-product counting</li><li>Reject and anomaly flagging</li><li>Integration with inventory systems</li></ul></div></div>
-          <aside class="detail-info"><div class="ds-h">Project Information</div><div class="pi-row"><span>Category</span><b>Industrial AI</b></div><div class="pi-row"><span>Status</span><b>Completed</b></div></aside>
+          <div class="detail-main"><div class="ds"><div class="ds-h">Overview</div><p>A vision system that detects and counts products on a production line from an overhead camera, with a confidence score for every detection.</p></div><div class="ds"><div class="ds-h">Problem</div><p>Counting products accurately on a moving line is difficult by eye and prone to error, yet accurate counts are essential for inventory and packaging.</p></div><div class="ds"><div class="ds-h">Solution</div><p>The system spots and counts each product from an overhead view and reports how confident it is in every detection, giving reliable automated counts.</p></div><div class="ds"><div class="ds-h">Key Features</div><ul><li>Automatic product detection and counting</li><li>Per-detection confidence scores</li><li>Overhead-camera operation</li><li>Continuous line monitoring</li></ul></div><div class="ds"><div class="ds-h">Applications</div><ul><li>Inventory management</li><li>Automated packaging counts</li><li>Production-line monitoring</li></ul></div></div>
         </div>
       </template>
       <template id="detail-1">
         <div class="detail-hero"><div class="thumb" data-src="assets/proj_1_1784581552.webp" data-title="Dental AI — Teeth Segmentation &amp; Shade Analysis"><img src="assets/proj_1_1784581552.webp" alt="Dental AI — Teeth Segmentation &amp; Shade Analysis" loading="lazy"></div></div>
-        <div class="catbadge">Healthcare AI</div>
+        <div class="kind">Healthcare AI</div>
         <h2 class="detail-title">Dental AI — Teeth Segmentation &amp; Shade Analysis</h2>
         <div class="detail-grid">
-          <div class="detail-main"><div class="ds"><div class="ds-h">Overview</div><p>A dental imaging assistant that analyses smile photos to measure individual tooth colour accurately and consistently, supporting whitening assessment and treatment tracking.</p></div><div class="ds"><div class="ds-h">Problem</div><p>Judging tooth shade by eye is subjective and changes with camera and lighting, making it hard to measure whitening progress reliably or compare before-and-after results fairly.</p></div><div class="ds"><div class="ds-h">Solution</div><p>The system identifies each tooth in a photo and measures its shade, then calibrates the colours against a standard reference so results stay consistent no matter which camera or lighting was used.</p></div><div class="ds"><div class="ds-h">Key Features</div><ul><li>Individual tooth detection in smile photos</li><li>Objective shade measurement</li><li>Colour calibration across cameras and lighting</li><li>Before-and-after comparison</li></ul></div><div class="ds"><div class="ds-h">Applications</div><ul><li>Dental whitening assessment</li><li>Cosmetic dentistry treatment tracking</li><li>Tele-dentistry and remote consultations</li></ul></div><div class="ds"><div class="ds-h">Results</div><p>Turns a subjective visual judgement into a consistent, repeatable measurement, giving clinics and patients trustworthy before-and-after comparisons.</p></div><div class="ds"><div class="ds-h">Future Improvements</div><ul><li>Mobile app for at-home tracking</li><li>Broader shade-guide coverage</li><li>Automated treatment recommendations</li></ul></div></div>
-          <aside class="detail-info"><div class="ds-h">Project Information</div><div class="pi-row"><span>Category</span><b>Healthcare AI</b></div><div class="pi-row"><span>Status</span><b>Completed</b></div></aside>
+          <div class="detail-main"><div class="ds"><div class="ds-h">Overview</div><p>A dental imaging assistant that analyses smile photos to measure individual tooth colour accurately and consistently, supporting whitening assessment and treatment tracking.</p></div><div class="ds"><div class="ds-h">Problem</div><p>Judging tooth shade by eye is subjective and changes with camera and lighting, making it hard to measure whitening progress reliably or compare before-and-after results fairly.</p></div><div class="ds"><div class="ds-h">Solution</div><p>The system identifies each tooth in a photo and measures its shade, then calibrates the colours against a standard reference so results stay consistent no matter which camera or lighting was used.</p></div><div class="ds"><div class="ds-h">Key Features</div><ul><li>Individual tooth detection in smile photos</li><li>Objective shade measurement</li><li>Colour calibration across cameras and lighting</li><li>Before-and-after comparison</li></ul></div><div class="ds"><div class="ds-h">Applications</div><ul><li>Dental whitening assessment</li><li>Cosmetic dentistry treatment tracking</li><li>Tele-dentistry and remote consultations</li></ul></div></div>
         </div>
       </template>
       <template id="detail-2">
         <div class="detail-hero"><div class="thumb" data-src="assets/proj_2_1784581552.webp" data-title="Textile Defect Detection"><img src="assets/proj_2_1784581552.webp" alt="Textile Defect Detection" loading="lazy"></div></div>
-        <div class="catbadge">Industrial AI</div>
+        <div class="kind">Industrial AI</div>
         <h2 class="detail-title">Textile Defect Detection</h2>
         <div class="detail-grid">
-          <div class="detail-main"><div class="ds"><div class="ds-h">Overview</div><p>An automated fabric-inspection system that separates good material from defective material, learning only from flawless samples.</p></div><div class="ds"><div class="ds-h">Problem</div><p>Fabric defects such as wrinkles, creases and weaving faults are varied and hard to catch by eye at production speed, and collecting examples of every defect type is impractical.</p></div><div class="ds"><div class="ds-h">Solution</div><p>The system learns what perfect fabric looks like and flags anything that deviates, catching defects it has never seen before without needing defect examples.</p></div><div class="ds"><div class="ds-h">Key Features</div><ul><li>Learns from defect-free fabric only</li><li>Detects wrinkles, creases and weaving faults</li><li>Flags unknown defect types</li><li>Consistent automated inspection</li></ul></div><div class="ds"><div class="ds-h">Applications</div><ul><li>Textile and garment manufacturing</li><li>Fabric quality assurance</li><li>Roll-goods and material inspection</li></ul></div><div class="ds"><div class="ds-h">Results</div><p>Provides consistent fabric quality control that catches subtle and unexpected defects without labelled defect data.</p></div><div class="ds"><div class="ds-h">Future Improvements</div><ul><li>Defect classification by type</li><li>Inline speed optimization</li><li>Severity-based sorting</li></ul></div></div>
-          <aside class="detail-info"><div class="ds-h">Project Information</div><div class="pi-row"><span>Category</span><b>Industrial AI</b></div><div class="pi-row"><span>Status</span><b>Completed</b></div></aside>
+          <div class="detail-main"><div class="ds"><div class="ds-h">Overview</div><p>An automated fabric-inspection system that separates good material from defective material, learning only from flawless samples.</p></div><div class="ds"><div class="ds-h">Problem</div><p>Fabric defects such as wrinkles, creases and weaving faults are varied and hard to catch by eye at production speed, and collecting examples of every defect type is impractical.</p></div><div class="ds"><div class="ds-h">Solution</div><p>The system learns what perfect fabric looks like and flags anything that deviates, catching defects it has never seen before without needing defect examples.</p></div><div class="ds"><div class="ds-h">Key Features</div><ul><li>Learns from defect-free fabric only</li><li>Detects wrinkles, creases and weaving faults</li><li>Flags unknown defect types</li><li>Consistent automated inspection</li></ul></div><div class="ds"><div class="ds-h">Applications</div><ul><li>Textile and garment manufacturing</li><li>Fabric quality assurance</li><li>Roll-goods and material inspection</li></ul></div></div>
         </div>
       </template>
       <template id="detail-6">
         <div class="detail-hero"><div class="thumb" data-src="assets/proj_6_1784581552.webp" data-title="Industrial Anomaly Detection"><img src="assets/proj_6_1784581552.webp" alt="Industrial Anomaly Detection" loading="lazy"></div></div>
-        <div class="catbadge">Industrial AI</div>
+        <div class="kind">Industrial AI</div>
         <h2 class="detail-title">Industrial Anomaly Detection</h2>
         <div class="detail-grid">
-          <div class="detail-main"><div class="ds"><div class="ds-h">Overview</div><p>A quality-control system that learns what a good product looks like and automatically flags anything abnormal on the production line — no examples of defects required.</p></div><div class="ds"><div class="ds-h">Problem</div><p>Defects on a production line are rare, varied and unpredictable, so collecting enough examples of every possible flaw to teach a system is impractical. Manual inspection is slow, tiring and inconsistent.</p></div><div class="ds"><div class="ds-h">Solution</div><p>The system studies only defect-free products to build an understanding of &#x27;normal&#x27;. Anything that deviates — scratches, dents, missing parts, contamination — is instantly highlighted, even flaw types never seen before.</p></div><div class="ds"><div class="ds-h">Key Features</div><ul><li>Learns from good samples only</li><li>Detects unknown and unexpected defects</li><li>Highlights the exact defective region</li><li>Runs continuously on the line</li></ul></div><div class="ds"><div class="ds-h">Applications</div><ul><li>Manufacturing quality assurance</li><li>Surface and finish inspection</li><li>Electronics and component checking</li><li>Food and packaging inspection</li></ul></div><div class="ds"><div class="ds-h">Results</div><p>Catches subtle and previously-unseen defects that manual inspection misses, delivering consistent 24/7 quality control without needing labelled defect data.</p></div><div class="ds"><div class="ds-h">Future Improvements</div><ul><li>Finer localization of tiny defects</li><li>Automatic severity grading</li><li>Self-adjusting to new product variants</li></ul></div></div>
-          <aside class="detail-info"><div class="ds-h">Project Information</div><div class="pi-row"><span>Category</span><b>Industrial AI</b></div><div class="pi-row"><span>Status</span><b>Completed</b></div></aside>
+          <div class="detail-main"><div class="ds"><div class="ds-h">Overview</div><p>A quality-control system that learns what a good product looks like and automatically flags anything abnormal on the production line — no examples of defects required.</p></div><div class="ds"><div class="ds-h">Problem</div><p>Defects on a production line are rare, varied and unpredictable, so collecting enough examples of every possible flaw to teach a system is impractical. Manual inspection is slow, tiring and inconsistent.</p></div><div class="ds"><div class="ds-h">Solution</div><p>The system studies only defect-free products to build an understanding of &#x27;normal&#x27;. Anything that deviates — scratches, dents, missing parts, contamination — is highlighted, even flaw types never seen before.</p></div><div class="ds"><div class="ds-h">Key Features</div><ul><li>Learns from good samples only</li><li>Detects unknown and unexpected defects</li><li>Highlights the exact defective region</li><li>Runs continuously on the line</li></ul></div><div class="ds"><div class="ds-h">Applications</div><ul><li>Manufacturing quality assurance</li><li>Surface and finish inspection</li><li>Electronics and component checking</li><li>Food and packaging inspection</li></ul></div></div>
         </div>
       </template>
       <template id="detail-7">
-        <div class="detail-hero"><div class="thumb" data-src="assets/proj_7_1784581552.mp4" data-video data-title="Vehicle &amp; Road-Weather Classification"><video src="assets/proj_7_1784581552.mp4" muted loop playsinline autoplay preload="metadata"></video></div></div>
-        <div class="catbadge">Vision AI Safety</div>
+        <div class="detail-hero"><div class="thumb" data-src="assets/proj_7_1784581552.mp4" data-video data-title="Vehicle &amp; Road-Weather Classification"><video poster="assets/proj_7_1784581552.webp" src="assets/proj_7_1784581552.mp4" muted loop playsinline autoplay preload="metadata"></video></div></div>
+        <div class="kind">Vision AI Safety</div>
         <h2 class="detail-title">Vehicle &amp; Road-Weather Classification</h2>
         <div class="detail-grid">
-          <div class="detail-main"><div class="ds"><div class="ds-h">Overview</div><p>A driver-assistance vision system that recognises vehicle types in traffic footage and classifies road-weather conditions such as rain, fog and snow.</p></div><div class="ds"><div class="ds-h">Problem</div><p>Safe driving decisions depend on understanding both the traffic around a vehicle and the weather on the road — conditions that change constantly and are hard to assess automatically.</p></div><div class="ds"><div class="ds-h">Solution</div><p>The system analyses video to identify the types of vehicles present and to classify current road-weather conditions, providing situational awareness that supports safer driving decisions.</p></div><div class="ds"><div class="ds-h">Key Features</div><ul><li>Vehicle type recognition in traffic</li><li>Road-weather condition classification</li><li>Works on live or recorded video</li><li>Supports real-time awareness</li></ul></div><div class="ds"><div class="ds-h">Applications</div><ul><li>Driver-assistance systems</li><li>Road safety monitoring</li><li>Traffic management</li><li>Fleet and logistics safety</li></ul></div><div class="ds"><div class="ds-h">Results</div><p>Provides automated awareness of traffic and weather conditions, a key building block for safer driver-assistance and road-monitoring systems.</p></div><div class="ds"><div class="ds-h">Future Improvements</div><ul><li>Night and low-visibility robustness</li><li>Hazard and incident detection</li><li>Integration with in-vehicle warnings</li></ul></div></div>
-          <aside class="detail-info"><div class="ds-h">Project Information</div><div class="pi-row"><span>Category</span><b>Vision AI Safety</b></div><div class="pi-row"><span>Status</span><b>Completed</b></div></aside>
+          <div class="detail-main"><div class="ds"><div class="ds-h">Overview</div><p>A driver-assistance vision system that recognises vehicle types in traffic footage and classifies road-weather conditions such as rain, fog and snow.</p></div><div class="ds"><div class="ds-h">Problem</div><p>Safe driving decisions depend on understanding both the traffic around a vehicle and the weather on the road — conditions that change constantly and are hard to assess automatically.</p></div><div class="ds"><div class="ds-h">Solution</div><p>The system analyses video to identify the types of vehicles present and to classify current road-weather conditions, providing situational awareness that supports safer driving decisions.</p></div><div class="ds"><div class="ds-h">Key Features</div><ul><li>Vehicle type recognition in traffic</li><li>Road-weather condition classification</li><li>Works on live or recorded video</li><li>Supports real-time awareness</li></ul></div><div class="ds"><div class="ds-h">Applications</div><ul><li>Driver-assistance systems</li><li>Road safety monitoring</li><li>Traffic management</li><li>Fleet and logistics safety</li></ul></div></div>
         </div>
       </template>
       <template id="detail-8">
-        <div class="detail-hero"><div class="thumb" data-src="assets/proj_8_1784581552.mp4" data-video data-title="Voice-Controlled Robot"><video src="assets/proj_8_1784581552.mp4" muted loop playsinline autoplay preload="metadata"></video></div></div>
-        <div class="catbadge">Robotics &amp; Automation</div>
+        <div class="detail-hero"><div class="thumb" data-src="assets/proj_8_1784581552.mp4" data-video data-title="Voice-Controlled Robot"><video poster="assets/proj_8_1784581552.webp" src="assets/proj_8_1784581552.mp4" muted loop playsinline autoplay preload="metadata"></video></div></div>
+        <div class="kind">Robotics &amp; Automation</div>
         <h2 class="detail-title">Voice-Controlled Robot</h2>
         <div class="detail-grid">
-          <div class="detail-main"><div class="ds"><div class="ds-h">Overview</div><p>A robot that responds to spoken commands, converting speech into movement in real time and tracking a person as it operates.</p></div><div class="ds"><div class="ds-h">Problem</div><p>Controlling robots typically requires manual interfaces or programming, which is slow and inaccessible for hands-free or natural interaction.</p></div><div class="ds"><div class="ds-h">Solution</div><p>The system understands spoken commands and maps them directly to robot movement, while tracking a person, enabling intuitive hands-free control.</p></div><div class="ds"><div class="ds-h">Key Features</div><ul><li>Voice command understanding</li><li>Real-time command-to-motion control</li><li>Person tracking during operation</li><li>Hands-free natural interaction</li></ul></div><div class="ds"><div class="ds-h">Applications</div><ul><li>Assistive and service robots</li><li>Warehouse and factory helpers</li><li>Research and education platforms</li></ul></div><div class="ds"><div class="ds-h">Results</div><p>Enables natural, hands-free robot control through speech, making robotic systems more accessible and intuitive to operate.</p></div><div class="ds"><div class="ds-h">Future Improvements</div><ul><li>Wider command vocabulary</li><li>Noisy-environment robustness</li><li>Multi-robot coordination</li></ul></div></div>
-          <aside class="detail-info"><div class="ds-h">Project Information</div><div class="pi-row"><span>Category</span><b>Robotics &amp; Automation</b></div><div class="pi-row"><span>Status</span><b>Completed</b></div></aside>
+          <div class="detail-main"><div class="ds"><div class="ds-h">Overview</div><p>A robot that responds to spoken commands, converting speech into movement in real time and tracking a person as it operates.</p></div><div class="ds"><div class="ds-h">Problem</div><p>Controlling robots typically requires manual interfaces or programming, which is slow and inaccessible for hands-free or natural interaction.</p></div><div class="ds"><div class="ds-h">Solution</div><p>The system understands spoken commands and maps them directly to robot movement, while tracking a person, enabling intuitive hands-free control.</p></div><div class="ds"><div class="ds-h">Key Features</div><ul><li>Voice command understanding</li><li>Real-time command-to-motion control</li><li>Person tracking during operation</li><li>Hands-free natural interaction</li></ul></div><div class="ds"><div class="ds-h">Applications</div><ul><li>Assistive and service robots</li><li>Warehouse and factory helpers</li><li>Research and education platforms</li></ul></div></div>
         </div>
       </template>
       <template id="detail-11">
         <div class="detail-hero"><div class="thumb" data-src="assets/proj_11_1784581552.webp" data-title="Human Pose Detection"><img src="assets/proj_11_1784581552.webp" alt="Human Pose Detection" loading="lazy"></div></div>
-        <div class="catbadge">Human AI</div>
+        <div class="kind">Human AI</div>
         <h2 class="detail-title">Human Pose Detection</h2>
         <div class="detail-grid">
-          <div class="detail-main"><div class="ds"><div class="ds-h">Overview</div><p>A pose-detection system that tracks body keypoints in images and video to understand human posture and movement.</p></div><div class="ds"><div class="ds-h">Problem</div><p>Understanding how a person is standing or moving is essential for many applications, but tracking body position reliably across images and video is challenging.</p></div><div class="ds"><div class="ds-h">Solution</div><p>The system detects and tracks the key points of the body, building an accurate skeleton that captures posture and movement frame by frame.</p></div><div class="ds"><div class="ds-h">Key Features</div><ul><li>Body keypoint detection</li><li>Posture and movement tracking</li><li>Works on images and video</li><li>Foundation for gesture and activity analysis</li></ul></div><div class="ds"><div class="ds-h">Applications</div><ul><li>Fitness and physiotherapy tracking</li><li>Gesture control</li><li>Safety and ergonomics monitoring</li><li>Sports performance analysis</li></ul></div><div class="ds"><div class="ds-h">Results</div><p>Provides reliable body-movement understanding that powers fitness, safety, gesture and sports applications.</p></div><div class="ds"><div class="ds-h">Future Improvements</div><ul><li>Multi-person tracking</li><li>3D pose estimation</li><li>Real-time mobile deployment</li></ul></div></div>
-          <aside class="detail-info"><div class="ds-h">Project Information</div><div class="pi-row"><span>Category</span><b>Human AI</b></div><div class="pi-row"><span>Status</span><b>Completed</b></div></aside>
+          <div class="detail-main"><div class="ds"><div class="ds-h">Overview</div><p>A pose-detection system that tracks body keypoints in images and video to understand human posture and movement.</p></div><div class="ds"><div class="ds-h">Problem</div><p>Understanding how a person is standing or moving is essential for many applications, but tracking body position reliably across images and video is challenging.</p></div><div class="ds"><div class="ds-h">Solution</div><p>The system detects and tracks the key points of the body, building an accurate skeleton that captures posture and movement frame by frame.</p></div><div class="ds"><div class="ds-h">Key Features</div><ul><li>Body keypoint detection</li><li>Posture and movement tracking</li><li>Works on images and video</li><li>Foundation for gesture and activity analysis</li></ul></div><div class="ds"><div class="ds-h">Applications</div><ul><li>Fitness and physiotherapy tracking</li><li>Gesture control</li><li>Safety and ergonomics monitoring</li><li>Sports performance analysis</li></ul></div></div>
         </div>
       </template>
       <template id="detail-12">
         <div class="detail-hero"><div class="thumb" data-src="assets/proj_12_1784581552.webp" data-title="Speech-to-Text &amp; Voice Analysis"><img src="assets/proj_12_1784581552.webp" alt="Speech-to-Text &amp; Voice Analysis" loading="lazy"></div></div>
-        <div class="catbadge">Human AI</div>
+        <div class="kind">Human AI</div>
         <h2 class="detail-title">Speech-to-Text &amp; Voice Analysis</h2>
         <div class="detail-grid">
-          <div class="detail-main"><div class="ds"><div class="ds-h">Overview</div><p>An audio-AI system that converts speech into text and identifies speaker characteristics from voice.</p></div><div class="ds"><div class="ds-h">Problem</div><p>Turning spoken audio into accurate text and drawing useful insights from voice is difficult, yet essential for accessibility and automation.</p></div><div class="ds"><div class="ds-h">Solution</div><p>The system transcribes speech into text and analyses voice features to classify speaker characteristics, enabling automated understanding of audio.</p></div><div class="ds"><div class="ds-h">Key Features</div><ul><li>Accurate speech-to-text transcription</li><li>Speaker characteristic classification</li><li>Automated audio understanding</li></ul></div><div class="ds"><div class="ds-h">Applications</div><ul><li>Accessibility and captioning</li><li>Voice analytics</li><li>Call and meeting transcription</li></ul></div><div class="ds"><div class="ds-h">Results</div><p>Delivers automated transcription and voice insight, supporting accessibility and voice-driven automation.</p></div><div class="ds"><div class="ds-h">Future Improvements</div><ul><li>Multilingual transcription</li><li>Speaker identification</li><li>Real-time streaming</li></ul></div></div>
-          <aside class="detail-info"><div class="ds-h">Project Information</div><div class="pi-row"><span>Category</span><b>Human AI</b></div><div class="pi-row"><span>Status</span><b>Completed</b></div></aside>
+          <div class="detail-main"><div class="ds"><div class="ds-h">Overview</div><p>An audio-AI system that converts speech into text and identifies speaker characteristics from voice.</p></div><div class="ds"><div class="ds-h">Problem</div><p>Turning spoken audio into accurate text and drawing useful insights from voice is difficult, yet essential for accessibility and automation.</p></div><div class="ds"><div class="ds-h">Solution</div><p>The system transcribes speech into text and analyses voice features to classify speaker characteristics, enabling automated understanding of audio.</p></div><div class="ds"><div class="ds-h">Key Features</div><ul><li>Accurate speech-to-text transcription</li><li>Speaker characteristic classification</li><li>Automated audio understanding</li></ul></div><div class="ds"><div class="ds-h">Applications</div><ul><li>Accessibility and captioning</li><li>Voice analytics</li><li>Call and meeting transcription</li></ul></div></div>
         </div>
       </template>
       <template id="detail-13">
-        <div class="detail-hero"><div class="thumb" data-src="assets/proj_13_1784581552.mp4" data-video data-title="Chocolate &amp; Wood-Box Detection (Quality Control)"><video src="assets/proj_13_1784581552.mp4" muted loop playsinline autoplay preload="metadata"></video></div></div>
-        <div class="catbadge">Industrial AI</div>
+        <div class="detail-hero"><div class="thumb" data-src="assets/proj_13_1784581552.mp4" data-video data-title="Chocolate &amp; Wood-Box Detection (Quality Control)"><video poster="assets/proj_13_1784581552.webp" src="assets/proj_13_1784581552.mp4" muted loop playsinline autoplay preload="metadata"></video></div></div>
+        <div class="kind">Industrial AI</div>
         <h2 class="detail-title">Chocolate &amp; Wood-Box Detection (Quality Control)</h2>
         <div class="detail-grid">
-          <div class="detail-main"><div class="ds"><div class="ds-h">Overview</div><p>A production-line inspection system that counts and checks products and their packaging, spotting missing items and size outliers.</p></div><div class="ds"><div class="ds-h">Problem</div><p>Manually checking that every package is correctly filled and sized is slow and error-prone at production speed, leading to costly packaging mistakes.</p></div><div class="ds"><div class="ds-h">Solution</div><p>The system automatically counts products and packaging, detects empty slots and identifies items that are the wrong size, ensuring every package meets standard before it ships.</p></div><div class="ds"><div class="ds-h">Key Features</div><ul><li>Automatic product and package counting</li><li>Empty-slot detection</li><li>Size-outlier identification</li><li>Continuous line inspection</li></ul></div><div class="ds"><div class="ds-h">Applications</div><ul><li>Food and confectionery packaging</li><li>Fill-level quality control</li><li>Automated packaging lines</li></ul></div><div class="ds"><div class="ds-h">Results</div><p>Ensures consistent, correctly-filled packaging by catching missing and mis-sized items automatically, reducing costly errors.</p></div><div class="ds"><div class="ds-h">Future Improvements</div><ul><li>Defect classification</li><li>Higher line-speed support</li><li>Automatic reject handling</li></ul></div></div>
-          <aside class="detail-info"><div class="ds-h">Project Information</div><div class="pi-row"><span>Category</span><b>Industrial AI</b></div><div class="pi-row"><span>Status</span><b>Completed</b></div></aside>
+          <div class="detail-main"><div class="ds"><div class="ds-h">Overview</div><p>A production-line inspection system that counts and checks products and their packaging, spotting missing items and size outliers.</p></div><div class="ds"><div class="ds-h">Problem</div><p>Manually checking that every package is correctly filled and sized is slow and error-prone at production speed, leading to costly packaging mistakes.</p></div><div class="ds"><div class="ds-h">Solution</div><p>The system automatically counts products and packaging, detects empty slots and identifies items that are the wrong size, ensuring every package meets standard before it ships.</p></div><div class="ds"><div class="ds-h">Key Features</div><ul><li>Automatic product and package counting</li><li>Empty-slot detection</li><li>Size-outlier identification</li><li>Continuous line inspection</li></ul></div><div class="ds"><div class="ds-h">Applications</div><ul><li>Food and confectionery packaging</li><li>Fill-level quality control</li><li>Automated packaging lines</li></ul></div></div>
         </div>
       </template>
       <template id="detail-14">
-        <div class="detail-hero"><div class="thumb" data-src="assets/proj_14_1784581552.mp4" data-video data-title="Industrial QR &amp; Barcode Detection"><video src="assets/proj_14_1784581552.mp4" muted loop playsinline autoplay preload="metadata"></video></div></div>
-        <div class="catbadge">Industrial AI</div>
+        <div class="detail-hero"><div class="thumb" data-src="assets/proj_14_1784581552.mp4" data-video data-title="Industrial QR &amp; Barcode Detection"><video poster="assets/proj_14_1784581552.webp" src="assets/proj_14_1784581552.mp4" muted loop playsinline autoplay preload="metadata"></video></div></div>
+        <div class="kind">Industrial AI</div>
         <h2 class="detail-title">Industrial QR &amp; Barcode Detection</h2>
         <div class="detail-grid">
-          <div class="detail-main"><div class="ds"><div class="ds-h">Overview</div><p>A high-speed system that reads QR codes and barcodes reliably on industrial cameras, even under difficult conditions.</p></div><div class="ds"><div class="ds-h">Problem</div><p>Reading codes on fast-moving production lines is unreliable when labels are affected by glare, awkward angles or motion blur, causing missed scans and delays.</p></div><div class="ds"><div class="ds-h">Solution</div><p>The system reads QR codes and barcodes at high speed and stays accurate despite glare, angle and motion blur, keeping the line moving.</p></div><div class="ds"><div class="ds-h">Key Features</div><ul><li>High-speed code reading</li><li>Robust to glare and angle</li><li>Handles motion blur</li><li>Industrial-camera ready</li></ul></div><div class="ds"><div class="ds-h">Applications</div><ul><li>Manufacturing traceability</li><li>Logistics and sorting</li><li>Inventory and warehouse tracking</li></ul></div><div class="ds"><div class="ds-h">Results</div><p>Delivers dependable code reading at production speed, improving traceability and reducing missed scans.</p></div><div class="ds"><div class="ds-h">Future Improvements</div><ul><li>Damaged-code recovery</li><li>Multi-code simultaneous reading</li><li>Wider format support</li></ul></div></div>
-          <aside class="detail-info"><div class="ds-h">Project Information</div><div class="pi-row"><span>Category</span><b>Industrial AI</b></div><div class="pi-row"><span>Status</span><b>Completed</b></div></aside>
+          <div class="detail-main"><div class="ds"><div class="ds-h">Overview</div><p>A high-speed system that reads QR codes and barcodes reliably on industrial cameras, even under difficult conditions.</p></div><div class="ds"><div class="ds-h">Problem</div><p>Reading codes on fast-moving production lines is unreliable when labels are affected by glare, awkward angles or motion blur, causing missed scans and delays.</p></div><div class="ds"><div class="ds-h">Solution</div><p>The system reads QR codes and barcodes at high speed and stays accurate despite glare, angle and motion blur, keeping the line moving.</p></div><div class="ds"><div class="ds-h">Key Features</div><ul><li>High-speed code reading</li><li>Robust to glare and angle</li><li>Handles motion blur</li><li>Industrial-camera ready</li></ul></div><div class="ds"><div class="ds-h">Applications</div><ul><li>Manufacturing traceability</li><li>Logistics and sorting</li><li>Inventory and warehouse tracking</li></ul></div></div>
         </div>
       </template>
       <template id="detail-21">
         <div class="detail-hero"><div class="thumb" data-src="assets/proj_21_1784581553.jpg" data-title="Virtual Try-On — Eyes, Earrings &amp; Necklaces"><img src="assets/proj_21_1784581553.jpg" alt="Virtual Try-On — Eyes, Earrings &amp; Necklaces" loading="lazy"></div></div>
-        <div class="catbadge">Human AI</div>
+        <div class="kind">Human AI</div>
         <h2 class="detail-title">Virtual Try-On — Eyes, Earrings &amp; Necklaces</h2>
         <div class="detail-grid">
-          <div class="detail-main"><div class="ds"><div class="ds-h">Overview</div><p>An augmented-reality beauty try-on that lets users preview eye colour, earrings, necklaces and lipstick naturally on their own photo.</p></div><div class="ds"><div class="ds-h">Problem</div><p>Shoppers can&#x27;t easily see how accessories and beauty products will look on them before buying, leading to uncertainty and returns.</p></div><div class="ds"><div class="ds-h">Solution</div><p>The system places accessories and beauty effects onto a face photo naturally, respecting head position and lighting, so users see a realistic preview of how products look on them.</p></div><div class="ds"><div class="ds-h">Key Features</div><ul><li>Virtual eye-colour, earrings, necklace and lipstick try-on</li><li>Natural blending with head pose and lighting</li><li>Realistic on-photo preview</li></ul></div><div class="ds"><div class="ds-h">Applications</div><ul><li>Beauty and jewellery e-commerce</li><li>Virtual fitting rooms</li><li>Interactive retail experiences</li></ul></div><div class="ds"><div class="ds-h">Results</div><p>Gives shoppers a realistic preview of accessories and beauty products, boosting confidence and reducing returns.</p></div><div class="ds"><div class="ds-h">Future Improvements</div><ul><li>Live video try-on</li><li>Wider product catalogue</li><li>Personalized recommendations</li></ul></div></div>
-          <aside class="detail-info"><div class="ds-h">Project Information</div><div class="pi-row"><span>Category</span><b>Human AI</b></div><div class="pi-row"><span>Status</span><b>Completed</b></div></aside>
+          <div class="detail-main"><div class="ds"><div class="ds-h">Overview</div><p>An augmented-reality beauty try-on that lets users preview eye colour, earrings, necklaces and lipstick naturally on their own photo.</p></div><div class="ds"><div class="ds-h">Problem</div><p>Shoppers can&#x27;t easily see how accessories and beauty products will look on them before buying, leading to uncertainty and returns.</p></div><div class="ds"><div class="ds-h">Solution</div><p>The system places accessories and beauty effects onto a face photo naturally, respecting head position and lighting, so users see a realistic preview of how products look on them.</p></div><div class="ds"><div class="ds-h">Key Features</div><ul><li>Virtual eye-colour, earrings, necklace and lipstick try-on</li><li>Natural blending with head pose and lighting</li><li>Realistic on-photo preview</li></ul></div><div class="ds"><div class="ds-h">Applications</div><ul><li>Beauty and jewellery e-commerce</li><li>Virtual fitting rooms</li><li>Interactive retail experiences</li></ul></div></div>
         </div>
       </template>
       <template id="detail-25">
-        <div class="detail-hero"><div class="thumb" data-src="assets/proj_25_1784581553.mp4" data-video data-title="Conversational AI with 3D Talking Avatar"><video src="assets/proj_25_1784581553.mp4" muted loop playsinline autoplay preload="metadata"></video></div></div>
-        <div class="catbadge">Human AI</div>
+        <div class="detail-hero"><div class="thumb" data-src="assets/proj_25_1784581553.mp4" data-video data-title="Conversational AI with 3D Talking Avatar"><video poster="assets/proj_25_1784581553.webp" src="assets/proj_25_1784581553.mp4" muted loop playsinline autoplay preload="metadata"></video></div></div>
+        <div class="kind">Human AI</div>
         <h2 class="detail-title">Conversational AI with 3D Talking Avatar</h2>
         <div class="detail-grid">
-          <div class="detail-main"><div class="ds"><div class="ds-h">Overview</div><p>An interactive voice assistant with a lifelike 3D avatar that listens to spoken questions, replies in natural language, and animates a talking face in sync with the conversation.</p></div><div class="ds"><div class="ds-h">Problem</div><p>Text chatbots feel impersonal, and voice assistants without a face lack presence and engagement, limiting their use in customer-facing and interactive settings.</p></div><div class="ds"><div class="ds-h">Solution</div><p>The system understands spoken questions, generates natural conversational replies, and drives a realistic 3D avatar whose face and expressions move in time with the speech — creating a natural, engaging interaction.</p></div><div class="ds"><div class="ds-h">Key Features</div><ul><li>Speech understanding and natural replies</li><li>Lifelike 3D avatar with synced facial animation</li><li>Real-time spoken conversation</li><li>Engaging, human-like presence</li></ul></div><div class="ds"><div class="ds-h">Applications</div><ul><li>Virtual assistants and receptionists</li><li>Customer service and kiosks</li><li>Education and training</li><li>Interactive brand experiences</li></ul></div><div class="ds"><div class="ds-h">Results</div><p>Combines voice interaction with a believable animated presenter to deliver a far more engaging and human experience than text or voice-only assistants.</p></div><div class="ds"><div class="ds-h">Future Improvements</div><ul><li>Multilingual conversations</li><li>Emotion-aware expressions</li><li>Customizable avatar appearances</li></ul></div></div>
-          <aside class="detail-info"><div class="ds-h">Project Information</div><div class="pi-row"><span>Category</span><b>Human AI</b></div><div class="pi-row"><span>Status</span><b>Completed</b></div></aside>
+          <div class="detail-main"><div class="ds"><div class="ds-h">Overview</div><p>An interactive voice assistant with a lifelike 3D avatar that listens to spoken questions, replies in natural language, and animates a talking face in sync with the conversation.</p></div><div class="ds"><div class="ds-h">Problem</div><p>Text chatbots feel impersonal, and voice assistants without a face lack presence and engagement, limiting their use in customer-facing and interactive settings.</p></div><div class="ds"><div class="ds-h">Solution</div><p>The system understands spoken questions, generates natural conversational replies, and drives a realistic 3D avatar whose face and expressions move in time with the speech — creating a natural, engaging interaction.</p></div><div class="ds"><div class="ds-h">Key Features</div><ul><li>Speech understanding and natural replies</li><li>Lifelike 3D avatar with synced facial animation</li><li>Real-time spoken conversation</li><li>Engaging, human-like presence</li></ul></div><div class="ds"><div class="ds-h">Applications</div><ul><li>Virtual assistants and receptionists</li><li>Customer service and kiosks</li><li>Education and training</li><li>Interactive brand experiences</li></ul></div></div>
         </div>
       </template>
-  <script>
-    (function() {
-      // AI neural-network background animation
-      var canvas = document.getElementById('ai-bg');
-      var ctx = canvas.getContext('2d');
-      var hero = canvas.closest('.hero');
-      var nodes = [];
-      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+<script>
+(function () {
+  var dialog = document.getElementById('detail'), content = document.getElementById('dm-content');
+  document.querySelectorAll('button[data-detail]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      content.replaceChildren(document.getElementById('detail-' + b.dataset.detail).content.cloneNode(true));
+      content.querySelectorAll('video').forEach(function (v) { v.controls = true; });
+      dialog.showModal(); dialog.scrollTop = 0;
+    });
+  });
+  document.getElementById('dm-close').addEventListener('click', function () { dialog.close(); });
+  dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+  dialog.addEventListener('close', function () { content.replaceChildren(); });
 
-      function resize() {
-        canvas.width = hero.offsetWidth;
-        canvas.height = hero.offsetHeight;
-        var count = Math.min(70, Math.floor((canvas.width * canvas.height) / 14000));
-        nodes = Array.from({length: count}, function() {
-          return {
-            x: Math.random() * canvas.width,
-            y: Math.random() * canvas.height,
-            vx: (Math.random() - 0.5) * 0.25,
-            vy: (Math.random() - 0.5) * 0.25,
-          };
-        });
-      }
-
-      function tick() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        nodes.forEach(function(n) {
-          n.x += n.vx; n.y += n.vy;
-          if (n.x < 0 || n.x > canvas.width) n.vx *= -1;
-          if (n.y < 0 || n.y > canvas.height) n.vy *= -1;
-        });
-        var linkDist = 130;
-        for (var i = 0; i < nodes.length; i++) {
-          for (var j = i + 1; j < nodes.length; j++) {
-            var dx = nodes[i].x - nodes[j].x, dy = nodes[i].y - nodes[j].y;
-            var dist = Math.sqrt(dx * dx + dy * dy);
-            if (dist < linkDist) {
-              ctx.strokeStyle = 'rgba(91,140,255,' + (0.16 * (1 - dist / linkDist)) + ')';
-              ctx.lineWidth = 1;
-              ctx.beginPath();
-              ctx.moveTo(nodes[i].x, nodes[i].y);
-              ctx.lineTo(nodes[j].x, nodes[j].y);
-              ctx.stroke();
-            }
-          }
-        }
-        nodes.forEach(function(n) {
-          ctx.fillStyle = 'rgba(143,107,255,.55)';
-          ctx.beginPath();
-          ctx.arc(n.x, n.y, 1.8, 0, Math.PI * 2);
-          ctx.fill();
-        });
-        if (!reduceMotion) requestAnimationFrame(tick);
-      }
-
-      resize();
-      window.addEventListener('resize', resize);
-      tick();
-
-      var lb = document.getElementById('lightbox');
-      var content = document.getElementById('lb-content');
-      function close() { lb.classList.remove('open'); content.innerHTML = ''; }
-      document.querySelectorAll('.thumb[data-zoom]').forEach(function(t) {
-        t.addEventListener('click', function() {
-          var src = t.getAttribute('data-src');
-          var title = t.getAttribute('data-title') || '';
-          content.innerHTML = t.hasAttribute('data-video')
-            ? '<video src="' + src + '" controls autoplay loop></video>'
-            : '<img src="' + src + '" alt="' + title.replace(/"/g, '&quot;') + '">';
-          lb.classList.add('open');
-        });
+  // load and play preview videos only while they are on screen
+  var videos = document.querySelectorAll('.media video');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+    videos.forEach(function (v) { v.preload = 'metadata'; });
+  } else {
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { var p = e.target.play(); if (p) p.catch(function () {}); }
+        else e.target.pause();
       });
-      lb.addEventListener('click', function(e) { if (e.target === lb) close(); });
-      document.querySelector('.lb-close').addEventListener('click', close);
-      document.addEventListener('keydown', function(e) { if (e.key === 'Escape') close(); });
-
-      // size each video thumb to the clip's real aspect ratio (no letterboxing)
-      document.querySelectorAll('.thumb video').forEach(function(v) {
-        function fit() {
-          if (v.videoWidth && v.videoHeight) {
-            v.closest('.thumb').style.aspectRatio = v.videoWidth + ' / ' + v.videoHeight;
-            v.style.objectFit = 'cover';
-          }
-        }
-        if (v.readyState >= 1) fit(); else v.addEventListener('loadedmetadata', fit);
-      });
-
-      // load and play card videos only while they are on screen
-      var cardVideos = document.querySelectorAll('.project video');
-      if (reduceMotion || !('IntersectionObserver' in window)) {
-        cardVideos.forEach(function(v) { v.preload = 'metadata'; v.controls = true; });
-      } else {
-        var seen = new IntersectionObserver(function(entries) {
-          entries.forEach(function(e) {
-            if (e.isIntersecting) { var p = e.target.play(); if (p) p.catch(function() {}); }
-            else e.target.pause();
-          });
-        }, { rootMargin: '100px' });
-        cardVideos.forEach(function(v) { seen.observe(v); });
-      }
-
-      // category filters
-      document.querySelectorAll('.catfilter').forEach(function(btn) {
-        btn.addEventListener('click', function() {
-          document.querySelectorAll('.catfilter').forEach(function(b) { b.classList.remove('active'); });
-          btn.classList.add('active');
-          var filter = btn.getAttribute('data-filter');
-          document.querySelectorAll('#projects .project[data-category]').forEach(function(card) {
-            var show = !filter || card.getAttribute('data-category') === filter;
-            card.classList.toggle('hidden', !show);
-          });
-        });
-      });
-
-      // project detail modal
-      var dm = document.getElementById('detailmodal');
-      var dmc = document.getElementById('dm-content');
-      function openDetail(id) {
-        var tpl = document.getElementById('detail-' + id);
-        if (!tpl) return;
-        dmc.innerHTML = '';
-        dmc.appendChild(tpl.content.cloneNode(true));
-        dm.classList.add('open');
-        document.body.style.overflow = 'hidden';
-        dm.scrollTop = 0;
-      }
-      function closeDetail() {
-        dm.classList.remove('open'); dmc.innerHTML = '';
-        document.body.style.overflow = '';
-      }
-      document.querySelectorAll('.project[data-detail]').forEach(function(card) {
-        card.addEventListener('click', function(e) {
-          if (e.target.closest('.thumb[data-zoom]')) return; // let image zoom work
-          openDetail(card.getAttribute('data-detail'));
-        });
-      });
-      document.getElementById('dm-close').addEventListener('click', closeDetail);
-      dm.addEventListener('click', function(e) { if (e.target === dm) closeDetail(); });
-      document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeDetail(); });
-    })();
-  </script>
+    }, { rootMargin: '100px' });
+    videos.forEach(function (v) { seen.observe(v); });
+  }
+})();
+</script>
 </body>
 </html>

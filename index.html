@@ -30,7 +30,9 @@
   nav a:hover, nav .brand { color: var(--text); }
   nav .brand { font-weight: 650; }
   .navlinks { display: flex; flex-wrap: wrap; gap: 4px 24px; }
-  .hero { padding: 84px 0 64px; }
+  .hero { position: relative; overflow: hidden; padding: 76px 0 230px; }
+  .hero .wrap { position: relative; }
+  #scan { position: absolute; left: 0; bottom: 0; width: 100%; height: 250px; pointer-events: none; }
   .hero .wrap { display: grid; grid-template-columns: 1fr 230px; gap: 64px; align-items: center; }
   .role { color: var(--accent); font-weight: 600; font-size: 18px; }
   h1 { font-size: clamp(34px, 5vw, 52px); line-height: 1.12; letter-spacing: -.02em; margin: 10px 0 20px; text-wrap: balance; }
@@ -41,7 +43,7 @@
   .btn.main { background: var(--accent); border-color: var(--accent); color: #0d1016; }
   .portrait { width: 230px; height: 286px; object-fit: cover; border-radius: 12px; display: block; }
   .facts { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .facts dl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding-top: 24px; padding-bottom: 24px; }
+  .facts dl { display: grid; grid-template-columns: repeat(5, auto); justify-content: space-between; gap: 24px; padding-top: 24px; padding-bottom: 24px; }
   .facts dt { color: var(--muted); font-size: 14px; }
   .facts dd { font-weight: 600; }
   section.block { padding: 76px 0 0; }
@@ -92,7 +94,8 @@
     html { scroll-padding-top: 104px; }
     nav .wrap { flex-direction: column; padding-top: 10px; padding-bottom: 10px; }
     .navlinks { justify-content: center; gap: 2px 18px; }
-    .hero { padding: 36px 0 44px; }
+    .hero { padding: 36px 0 190px; }
+    #scan { height: 190px; }
     .hero .wrap { grid-template-columns: 1fr; gap: 28px; }
     .portrait { order: -1; width: 132px; height: 164px; }
     .lead { font-size: 17px; }
@@ -109,14 +112,14 @@
 <nav><div class="wrap"><a class="brand" href="#top">Syed Ahmad Ibtehaj Ali</a>
   <div class="navlinks"><a href="#featured">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></div></nav>
 <main id="top">
-  <header class="hero"><div class="wrap">
+  <header class="hero"><canvas id="scan" aria-hidden="true"></canvas><div class="wrap">
     <div><p class="role">Senior Computer Vision Engineer</p>
       <h1>Vision systems for industry, from camera to production</h1>
       <p class="lead">I'm Syed Ahmad Ibtehaj Ali. I design and deliver inspection, 3D vision and robot guidance systems. I currently work at Tesmec Rail, and previously built machine vision for industrial robots at Alascom in Milan.</p>
       <div class="actions"><a class="btn main" href="#featured">See my work</a><a class="btn" href="assets/Syed-Ahmad-Ibtehaj-Ali-CV.pdf" download>Download CV</a><a class="btn" href="mailto:ibtihajali67@gmail.com">Email me</a><a class="btn" href="https://www.linkedin.com/in/syed-ahmad-ibtehaj-ali/" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/ibtehajali67" target="_blank" rel="noopener">GitHub</a></div></div>
     <img class="portrait" src="assets/profile.jpg" width="447" height="556" alt="Portrait of Syed Ahmad Ibtehaj Ali">
   </div></header>
-  <div class="facts"><dl class="wrap"><div><dt>Experience</dt><dd>6+ years</dd></div><div><dt>Current role</dt><dd>Tesmec Rail</dd></div><div><dt>Focus</dt><dd>Inspection and robotics</dd></div><div><dt>Based in</dt><dd>Bari, Italy</dd></div></dl></div>
+  <div class="facts"><dl class="wrap"><div><dt>Experience</dt><dd>6+ years</dd></div><div><dt>Current role</dt><dd>Tesmec Rail</dd></div><div><dt>Focus</dt><dd>Inspection and robotics</dd></div><div><dt>Based in</dt><dd>Bari, Italy</dd></div><div><dt>Phone</dt><dd><a href="tel:+393517013144">+39 351 701 3144</a></dd></div></dl></div>
 
   <section class="block" id="about"><div class="wrap">
     <h2>What I take ownership of</h2>
@@ -161,7 +164,7 @@
     <h2>More industrial and robotics work</h2>
     <div class="cards">
         <article class="card"><button class="media" data-detail="2" aria-label="Open details: Textile Defect Detection"><img src="assets/proj_2_1784581552.webp" alt="Textile Defect Detection" loading="lazy"></button>
-          <div class="card-body"><h3>Textile defect detection</h3><p>Trained on a custom fabric dataset to separate good material from wrinkles, creases and weaving defects.</p></div></article>
+          <div class="card-body"><h3>Textile defect detection</h3><p>Trained PaDiM and PatchCore on a custom fabric dataset to separate good material from wrinkles, creases and weaving defects.</p></div></article>
         <article class="card"><button class="media" data-detail="20" aria-label="Open details: Cheese Wheel Detection &amp; Counting"><video poster="assets/proj_20_1784581553.webp" src="assets/proj_20_1784581553.mp4" muted loop playsinline preload="none"></video></button>
           <div class="card-body"><h3>Cheese wheel detection and counting</h3><p>Detects and counts cheese wheels from an overhead camera, with a confidence score for each detection.</p></div></article>
         <article class="card"><button class="media" data-detail="13" aria-label="Open details: Chocolate &amp; Wood-Box Detection (Quality Control)"><video poster="assets/proj_13_1784581552.webp" src="assets/proj_13_1784581552.mp4" muted loop playsinline preload="none"></video></button>
@@ -232,8 +235,8 @@
 </main>
 <footer id="contact"><div class="wrap">
   <h2>Contact</h2>
-  <p class="sub">For roles or projects in inspection, 3D vision or robotics, email is the best way to reach me.</p>
-  <div class="actions"><a class="btn main" href="mailto:ibtihajali67@gmail.com">ibtihajali67@gmail.com</a><a class="btn" href="assets/Syed-Ahmad-Ibtehaj-Ali-CV.pdf" download>Download CV</a><a class="btn" href="https://www.linkedin.com/in/syed-ahmad-ibtehaj-ali/" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/ibtehajali67" target="_blank" rel="noopener">GitHub</a></div>
+  <p class="sub">For roles or projects in inspection, 3D vision or robotics, email or call me.</p>
+  <div class="actions"><a class="btn main" href="mailto:ibtihajali67@gmail.com">ibtihajali67@gmail.com</a><a class="btn" href="tel:+393517013144">+39 351 701 3144</a><a class="btn" href="assets/Syed-Ahmad-Ibtehaj-Ali-CV.pdf" download>Download CV</a><a class="btn" href="https://www.linkedin.com/in/syed-ahmad-ibtehaj-ali/" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/ibtehajali67" target="_blank" rel="noopener">GitHub</a></div>
   <p class="copy">© Syed Ahmad Ibtehaj Ali</p>
 </div></footer>
 <dialog id="detail" aria-label="Project details"><button class="close" id="dm-close">Close</button><div id="dm-content"></div></dialog>
@@ -384,6 +387,45 @@
     }, { rootMargin: '100px' });
     videos.forEach(function (v) { seen.observe(v); });
   }
+  // hero background: a point cloud of boxes on a surface, measured by a moving laser line
+  var canvas = document.getElementById('scan'), ctx = canvas.getContext('2d'), hero = canvas.parentElement;
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var points = [], width = 0, height = 0, frame = 0, visible = true;
+  var boxes = [[-1.15, .50, .42, .34, .42], [-.42, .70, .34, .30, .62], [.36, .46, .44, .32, .34], [1.12, .62, .40, .34, .55]];
+  for (var z = 0; z <= 1; z += 1 / 44) for (var x = -1.9; x <= 1.9; x += .028) {
+    var y = .02 * Math.sin(x * 5) * Math.cos(z * 7);
+    boxes.forEach(function (b) { if (Math.abs(x - b[0]) < b[2] / 2 && Math.abs(z - b[1]) < b[3] / 2) y = b[4]; });
+    points.push([x, y, z]);
+  }
+  boxes.forEach(function (b) {
+    for (var y = .12; y < b[4]; y += .05) for (var x = b[0] - b[2] / 2; x <= b[0] + b[2] / 2; x += .028) points.push([x, y, b[1] - b[3] / 2]);
+  });
+  function resize() {
+    var ratio = Math.min(devicePixelRatio || 1, 2);
+    width = hero.clientWidth; height = canvas.clientHeight;
+    canvas.width = width * ratio; canvas.height = height * ratio;
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    draw(0);
+  }
+  function draw(time) {
+    var line = still ? .5 : .5 - .5 * Math.cos(time / 5200 * Math.PI);
+    ctx.clearRect(0, 0, width, height);
+    points.forEach(function (p) {
+      var depth = 1 / (.75 + p[2] * 1.1), near = Math.max(0, 1 - Math.abs(p[2] - line) / .05);
+      var px = width / 2 + p[0] * depth * Math.max(width, 700) * .36;
+      var py = height * (.08 + .68 * depth) - p[1] * depth * height * .72;
+      if (px < 0 || px > width) return;
+      ctx.fillStyle = near ? 'rgba(255,120,110,' + (.4 + .6 * near) + ')' : (p[1] > .1 ? 'rgba(176,202,255,' + (.42 + .22 * depth) + ')' : 'rgba(123,164,255,' + (.16 + .20 * depth) + ')');
+      var size = near ? 2.2 : 1.5;
+      ctx.fillRect(px, py, size, size);
+    });
+  }
+  function loop(time) { frame = 0; draw(time); start(); }
+  function start() { if (!still && visible && !document.hidden && !frame) frame = requestAnimationFrame(loop); }
+  addEventListener('resize', resize);
+  document.addEventListener('visibilitychange', start);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; if (visible) start(); else { cancelAnimationFrame(frame); frame = 0; } }).observe(hero);
+  resize(); start();
 })();
 </script>
 </body>

@@ -63,6 +63,7 @@
   .case dd { color: var(--muted); margin-bottom: 12px; }
   .media { display: block; width: 100%; aspect-ratio: 16/9; padding: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #07090d; }
   .media.white { background: #fff; }
+  .media.tall { aspect-ratio: 4/5; max-width: 380px; margin: 0 auto; }
   .media:hover { border-color: var(--accent); }
   .media img, .media video { width: 100%; height: 100%; object-fit: contain; display: block; }
   .card .media[data-detail="20"] video { object-fit: cover; object-position: 50% 85%; }
@@ -199,9 +200,9 @@
           <button class="more" data-detail="14">Project details</button></div>
       </article>
       <article class="case">
-        <a class="media" href="https://github.com/ibtehajali67/industrial-anomaly-detection" target="_blank" rel="noopener" aria-label="Open the anomaly detection demo on GitHub"><img src="assets/pcb-anomaly-demo.jpg" alt="A defective circuit board next to its anomaly map, with the defect highlighted" loading="lazy"></a>
+        <a class="media tall" href="https://github.com/ibtehajali67/industrial-anomaly-detection" target="_blank" rel="noopener" aria-label="Open the anomaly detection demo on GitHub. Video: six boards pass a scanner, two are marked pass and four are marked defect"><video poster="assets/pcb-defect-detection.webp" src="assets/pcb-defect-detection.mp4" muted loop playsinline preload="none"></video></a>
         <div class="case-body"><div class="kind">Open-source demo</div><h3>Circuit board defect detection</h3>
-          <dl><dt>Problem</dt><dd>Client projects cannot share code or data, so this demo runs on the public <a href="https://github.com/amazon-science/spot-diff" target="_blank" rel="noopener">VisA dataset</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, image adapted).</dd><dt>Approach</dt><dd>PatchCore in PyTorch, trained on good boards only, with tests and ONNX export.</dd><dt>Result</dt><dd>96.3% mean image AUROC over four board types. The README covers the threshold trade-off and known limitations.</dd></dl>
+          <dl><dt>Problem</dt><dd>Client projects cannot share code or data, so this demo runs on the public <a href="https://github.com/amazon-science/spot-diff" target="_blank" rel="noopener">VisA dataset</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, images adapted).</dd><dt>Approach</dt><dd>PatchCore in PyTorch, trained on good boards only, with tests and ONNX export.</dd><dt>Result</dt><dd>96.3% mean image AUROC over four board types. The README covers the threshold trade-off and known limitations.</dd></dl>
           <a class="more" href="https://github.com/ibtehajali67/industrial-anomaly-detection" target="_blank" rel="noopener">View the code on GitHub</a></div>
       </article>
     </div></div></section>
